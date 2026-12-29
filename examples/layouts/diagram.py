@@ -112,9 +112,16 @@ class Figure:
     def rule(self, key, box, color="#B8C9D4", parent="page"):
         self.cell(key, box, f"fillColor={color};strokeColor=none;", parent=parent)
 
-    def header(self, letter, title, x, y, w):
+    def header(self, letter, title, x, y, w, *, title_width=None):
         self.text("panel-" + letter, (x, y, 10, 14), letter, "panel", True, align="left")
-        self.text("heading-" + letter, (x + 14, y, w - 14, 14), title, "stage", True, align="left")
+        self.text(
+            "heading-" + letter,
+            (x + 14, y, title_width or w - 14, 14),
+            title,
+            "stage",
+            True,
+            align="left",
+        )
         self.rule("rule-" + letter, (x, y + 16, w, 0.55))
 
     def shape(
@@ -241,6 +248,18 @@ class Figure:
             arr = ET.SubElement(geom, "Array", attrib={"as": "points"})
             for x, y in via:
                 ET.SubElement(arr, "mxPoint", x=units(x - px), y=units(y - py))
+        return edge
+
+    def condition(self, edge, key, text, *, dx=0, dy=-9, bold=False):
+        """Anchor the editable label to the midpoint of a straight connector."""
+        style = "edgeLabel;resizable=0;connectable=0;" + self.typography(
+            "small", bold, ink=self.ink if bold else self.mid
+        )
+        label = ET.SubElement(
+            self.root, "mxCell", id=key, vertex="1", parent=edge.get("id"), style=style, value=text
+        )
+        geometry = ET.SubElement(label, "mxGeometry", relative="1", attrib={"as": "geometry"})
+        ET.SubElement(geometry, "mxPoint", x=units(dx), y=units(dy), attrib={"as": "offset"})
 
     def network(self, parent, nodes, edges, *, diameter=14, undirected=False):
         """A local graph with a common node vocabulary, attached perimeter links and stable IDs."""

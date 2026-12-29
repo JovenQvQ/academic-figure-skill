@@ -33,3 +33,18 @@ Omit the option when the pattern does not fit, when matching a reference or when
 5. **Check the paths.** Walk one normal case, each exceptional exit and a second iteration when applicable. Compare repeated IDs and edge sets. Check the PDF at placement size in color and grayscale. Move a connected module in a copy. Verify the ports, bends, labels and any replaceable icons after the move.
 
 Keep broad fills at the project's chosen opacity. Use alignment, grouping and line patterns to signal structure. Adding a module rarely requires another hue.
+
+## Balance spacing and alignment
+
+Work at the placed width. Use the longest label and the densest set of connections to size each repeated module. Then lay out the entire row or column from a shared origin. Calculate each next position as the previous edge plus the chosen gap. Evenly spaced centers produce uneven gaps when module widths differ.
+
+| Relationship | What to align | Starting point in the examples |
+| --- | --- | --- |
+| Repeated operations | Match outer heights, title baselines and icon centers. Center smaller elements on the path. | A two-line module is 32 pt high. Start with 4 pt above and below two 12 pt lines. |
+| Stacked alternatives | Give parallel lanes identical left and right edges. Match the outside edges of their shared input to the full stack. | Evolving Idea Graphs uses 8 pt between lanes and 18 pt between connected columns. |
+| Connected stages | Measure from border to border. Allow separate space for conditions, joins and turns. | Start with 12 pt in a column or 16 pt in a wide panel. BANDMAS allows 14 pt for a vertical arrow with a side label. |
+| Panels and keys | Align heading rules with the content below. Center a key beside its corresponding row. | Leave about 8 pt from a rule to a module, allowing extra room for any column labels. |
+
+Treat these as starting dimensions. Check the actual rendered ink. A group with transparent margins can make an attached arrow look disconnected. A sloping decision edge changes the space available to a branch label. Anchor short conditions to their connectors using relative edge labels, then adjust their offsets to clear the border and arrowhead.
+
+Review the export twice. First inspect the silhouette at reduced size. Look for an isolated void, a broken column or a heading extending into an adjacent path. Then inspect at print size. Check the narrowest gap, the longest label, arrowheads and outer padding. Shorten unused routes and move a whole group before changing a single box. When a dense row needs more room, give its peers the same spacing and measure again. For generated figures, test the relevant shared edges and gaps in the saved source.

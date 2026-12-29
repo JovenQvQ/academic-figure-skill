@@ -5,54 +5,71 @@ from diagram import B, Figure, L, R, T
 
 def hybridflow():
     """Algorithm 1. One frontier state above, the executor and resource update below."""
-    d = Figure("hybridflow", "HybridFlow · Scheduler and executor", "routing", "overview-detail", 263)
+    d = Figure("hybridflow", "HybridFlow · Scheduler and executor", "routing", "overview-detail", 234)
     d.header("a", "Dependency-aware scheduling", 4, 2, 496)
 
-    d.group("input", (4, 38, 34, 44))
-    d.icon("question", "query", 10, 40, 22, "sky", "input")
-    d.text("input-label", (4, 64, 34, 14), "Query", "label", parent="input")
-    d.module("planner", (51, 43, 54, 34), "mint", "Planner", "SLM")
-    d.shape("tasks", (120, 25, 111, 70), "lilac")
-    d.text("tasks-title", (120, 27, 111, 12), "Validated task DAG", "label", True, "tasks")
+    # 16 pt between ordinary stages, with a wider final gap for the condition.
+    # Both panels use the same x coordinates for execution and its output.
+    d.group("input", (4, 39, 34, 38))
+    d.icon("question", "query", 10, 39, 22, "sky", "input")
+    d.text("input-label", (4, 63, 34, 14), "Query", "label", parent="input")
+    d.module("planner", (54, 42, 54, 32), "mint", "Planner", "SLM")
+    d.shape("tasks", (124, 26, 112, 64), "lilac")
+    d.text("tasks-title", (124, 29, 112, 12), "Validated task DAG", "label", True, "tasks")
     d.network(
         "tasks",
         {
-            "1": (132, 64, "mint"),
-            "2": (160, 49, "sky"),
-            "3": (160, 79, "sky"),
-            "4": (190, 49, None),
-            "5": (190, 79, None),
-            "6": (219, 64, None),
+            "1": (137, 64, "mint"),
+            "2": (166, 51, "sky"),
+            "3": (166, 77, "sky"),
+            "4": (194, 51, None),
+            "5": (194, 77, None),
+            "6": (223, 64, None),
         },
         ["12", "13", "24", "25", "35", "46", "56"],
     )
-    d.shape("queue", (246, 34, 68, 52), "sky")
-    d.text("queue-title", (246, 36, 68, 13), "Ready queue", "label", True, "queue")
-    for i, x in enumerate((269, 291), 2):
-        d.badge("ready-" + str(i), x, 59, str(i), "sky", "queue", 15, white=True)
-    d.text("frontier", (246, 70, 68, 12), "After task 1", parent="queue")
-    d.module("run", (333, 42, 70, 36), "honey", "Route & run", "One task (b)")
-    d.module("aggregate", (427, 43, 73, 34), "mint", "Aggregate", "In DAG order")
-    d.text("done", (402, 45, 26, 12), "Done", ink=d.mid)
+    d.shape("queue", (252, 26, 70, 64), "sky")
+    d.text("queue-title", (252, 29, 70, 12), "Ready queue", "label", True, "queue")
+    for i, x in enumerate((275, 299), 2):
+        d.badge("ready-" + str(i), x, 58, str(i), "sky", "queue", 16, white=True)
+    d.text("frontier", (252, 72, 70, 12), "After task 1", parent="queue")
+    d.module("run", (338, 42, 72, 32), "honey", "Route & run", "One task (b)")
+    d.module("aggregate", (438, 42, 62, 32), "mint", "Aggregate", "In DAG order")
     for a, b in [
         ("input", "planner"),
         ("planner", "tasks"),
         ("tasks", "queue"),
         ("queue", "run"),
-        ("run", "aggregate"),
     ]:
         d.arrow(a, b)
-    d.arrow("run", "queue", B, B, via=[(368, 104), (280, 104)], dash=True)
-    d.text("unblock", (284, 90, 80, 12), "New ready tasks", ink=d.mid)
+    d.condition(d.arrow("run", "aggregate"), "done", "Done")
+    d.arrow("run", "queue", B, B, via=[(374, 108), (287, 108)], dash=True)
+    d.text("unblock", (291, 93, 79, 12), "New ready tasks", ink=d.mid)
 
-    d.header("b", "Budget-adaptive execution of one ready task", 4, 115, 496)
-    # The two inputs to utility are distinct. Current use also sets the threshold.
-    d.module("task", (4, 146, 61, 32), "sky", "Ready task", "Subtask text")
-    d.module("embedding", (82, 146, 68, 32), "lilac", "Embed", "Task vector")
-    d.module("utility", (168, 146, 68, 32), "honey", "Predict", "Cloud utility")
-    d.module("usage", (4, 201, 61, 32), "mint", "API cost", "Elapsed time")
-    d.module("budget", (82, 201, 68, 32), "mint", "Track usage", "Current state")
-    d.module("threshold", (168, 201, 68, 32), "honey", "Adapt", "Threshold")
+    d.header("b", "Budget-adaptive execution of one ready task", 4, 102, 496, title_width=248)
+    # Match the two rows to the tips of the diamond and its sloping ports.
+    top, row_height, gap = 126, 32, 18
+    bottom = top + row_height + gap
+    mid = (top + bottom + row_height) / 2
+    for x, above, below in [
+        (
+            4,
+            ("task", "sky", "Ready task", "Subtask text"),
+            ("usage", "mint", "API cost", "Elapsed time"),
+        ),
+        (
+            88,
+            ("embedding", "lilac", "Embed", "Task vector"),
+            ("budget", "mint", "Track usage", "Current state"),
+        ),
+        (
+            172,
+            ("utility", "honey", "Predict", "Cloud utility"),
+            ("threshold", "honey", "Adapt", "Threshold"),
+        ),
+    ]:
+        for y, (key, hue, title, note) in ((top, above), (bottom, below)):
+            d.module(key, (x, y, 68, row_height), hue, title, note)
     for a, b in [
         ("task", "embedding"),
         ("embedding", "utility"),
@@ -60,26 +77,28 @@ def hybridflow():
         ("budget", "threshold"),
     ]:
         d.arrow(a, b)
-    d.arrow("budget", "utility", T, B, via=[(116, 189.5), (202, 189.5)])
+    d.arrow("budget", "utility", T, B, via=[(122, mid), (206, mid)])
+    span = 2 * row_height + gap
     d.shape(
-        "decision", (249, 149.5, 78, 80), "honey", "Utility >\nthreshold?", shape="diamond", bold=True
+        "decision", (250, top, 76, span), "honey", "Utility >\nthreshold?", shape="diamond", bold=True
     )
-    # The four ports sit on the sloping sides, aligned with the two data rows.
-    for source, target, dy in [("utility", "cloud", 0.15625), ("threshold", "edge", 0.84375)]:
-        offset = min(dy, 1 - dy)
-        d.arrow(source, "decision", R, (0.5 - offset, dy))
-        d.arrow("decision", target, (0.5 + offset, dy), L)
-    d.module("cloud", (354, 146, 77, 32), "sky", "Cloud", "LLM", "cloud")
-    d.module("edge", (354, 201, 77, 32), "coral", "Edge", "SLM", "edge")
-    d.text("yes", (328, 146, 25, 12), "Yes", bold=True)
-    d.text("no", (328, 202, 25, 12), "No", bold=True)
-    d.module("record", (447, 170.5, 45, 38), "lilac", "Record", "Result")
-    d.arrow("cloud", "record", R, T, via=[(469.5, 162)])
-    d.arrow("edge", "record", R, B, via=[(469.5, 217)])
-    d.arrow("record", "usage", R, B, via=[(501, 189.5), (501, 251), (34.5, 251)], dash=True)
+    inset = row_height / (2 * span)
+    for source, target, dy, label in [
+        ("utility", "cloud", inset, "Yes"),
+        ("threshold", "edge", 1 - inset, "No"),
+    ]:
+        d.arrow(source, "decision", R, (0.5 - inset, dy))
+        branch = d.arrow("decision", target, (0.5 + inset, dy), L)
+        d.condition(branch, label.lower(), label, dx=2, dy=-8, bold=True)
+    d.module("cloud", (338, top, 72, row_height), "sky", "Cloud", "LLM", "cloud")
+    d.module("edge", (338, bottom, 72, row_height), "coral", "Edge", "SLM", "edge")
+    d.module("record", (438, mid - 16, 52, 32), "lilac", "Record", "Result")
+    d.arrow("cloud", "record", R, T, via=[(464, top + 16)])
+    d.arrow("edge", "record", R, B, via=[(464, bottom + 16)])
+    d.arrow("record", "usage", R, B, via=[(500, mid), (500, 228), (38, 228)], dash=True)
     d.text(
         "update",
-        (82, 237, 302, 12),
+        (118, 212, 302, 12),
         "Update elapsed time and API cost before the next decision",
         ink=d.mid,
     )
@@ -88,42 +107,42 @@ def hybridflow():
 
 def bandmas():
     """Section IV and Algorithm 1. Illustrative three-packet replay and adaptive admission."""
-    d = Figure("bandmas", "BANDMAS · Training and admission", "exchange", "offline-online", 245)
-    d.header("a", "Online packet ranking", 4, 2, 277)
-    d.header("b", "Offline replay", 4, 123, 157)
-    d.header("c", "Adaptive admission", 301, 2, 199)
-    d.group("source", (4, 43, 46, 48))
-    d.icon("sender", "message", 14, 44, 26, "mint", "source")
-    d.text("message", (4, 73, 46, 14), "Message", "label", parent="source")
-    d.shape("types", (63, 25, 105, 84), "mint")
-    d.text("typed-title", (63, 28, 105, 12), "Typed packets", "label", True, "types")
+    d = Figure("bandmas", "BANDMAS · Training and admission", "exchange", "offline-online", 236)
+    d.header("a", "Online packet ranking", 4, 2, 278)
+    d.header("b", "Offline replay", 4, 114, 156)
+    d.header("c", "Adaptive admission", 302, 2, 198)
+    d.group("source", (4, 45, 40, 42))
+    d.icon("sender", "message", 11, 45, 26, "mint", "source")
+    d.text("message", (4, 73, 40, 14), "Message", "label", parent="source")
+    d.shape("types", (60, 26, 100, 80), "mint")
+    d.text("typed-title", (60, 28, 100, 12), "Typed packets", "label", True, "types")
     for i, (kind, hue) in enumerate(
         zip(("Claim", "Evidence", "Uncertainty", "Request"), ("sky", "mint", "lilac", "honey"))
     ):
-        y = 43 + 15.6 * i
+        y = 43 + 15 * i
         key = f"field-{i}"
-        d.shape(key, (71, y, 89, 12.5), hue, white=True, parent="types")
-        d.rule(key + "-stripe", (76, y + 2.1, 2.2, 8.3), d.roles[hue]["color"], key)
-        d.text(key + "-name", (82, y, 75, 12.5), kind, parent=key, align="left")
-    d.module("scorer", (185, 46, 96, 42), "lilac", "Frozen predictor", "Rank by packet value")
+        d.shape(key, (68, y, 84, 12), hue, white=True, parent="types")
+        d.rule(key + "-stripe", (73, y + 2, 2.2, 8), d.roles[hue]["color"], key)
+        d.text(key + "-name", (79, y, 70, 12), kind, parent=key, align="left")
+    d.module("scorer", (180, 45, 102, 42), "lilac", "Frozen predictor", "Rank by packet value")
     d.arrow("source", "types")
     d.arrow("types", "scorer")
-    # Two replay contrasts for p. Symbol positions stand for packet identities, never quantities.
+    # Both contrasts use the same three columns, with a centered comparison label.
     for name, title, y, left, right in (
-        ("suff", "Sufficiency", 151, "p", ""),
-        ("nec", "Necessity", 199, "pqr", "qr"),
+        ("suff", "Sufficiency", 138, "p", ""),
+        ("nec", "Necessity", 188, "pqr", "qr"),
     ):
-        d.shape(name, (4, y, 154, 39), "sky")
-        d.text(name + "-name", (8, y + 1, 146, 12), title, "small", True, name)
+        d.shape(name, (4, y, 156, 42), "sky")
+        d.text(name + "-name", (8, y + 3, 148, 12), title, "small", True, name)
         for j, tokens in enumerate((left, right)):
-            cx = 43 + j * 77
+            cx = 42 + j * 80
             if not tokens:
-                d.text("empty", (cx - 27, y + 15, 54, 19), "No packets", parent=name)
+                d.text("empty", (cx - 27, y + 18, 54, 16), "No packets", parent=name)
             for k, s in enumerate(tokens):
-                dx = cx + (k - (len(tokens) - 1) / 2) * 18
+                dx = cx + (k - (len(tokens) - 1) / 2) * 19
                 d.shape(
                     name + f"-{j}-" + s,
-                    (dx - 7.6, y + 16, 15.2, 15.2),
+                    (dx - 8, y + 18, 16, 16),
                     "coral" if s == "p" else None,
                     s,
                     name,
@@ -131,16 +150,19 @@ def bandmas():
                     bold=(s == "p"),
                     italic=True,
                 )
-        d.text(name + "-versus", (70, y + 16, 22, 15.2), "vs.", parent=name, ink=d.mid)
-    d.module("effect", (185, 173, 96, 43), "honey", "Mean utility change", "Replay effect for p")
-    d.arrow("suff", "effect", R, (0, 0.25), via=[(171, 170.5), (171, 183.75)])
-    d.arrow("nec", "effect", R, (0, 0.75), via=[(171, 218.5), (171, 205.25)])
+        d.text(name + "-versus", (71, y + 18, 22, 16), "vs.", parent=name, ink=d.mid)
+    d.shape("effect", (180, 155, 102, 58), "honey")
+    d.text("effect-title", (180, 161, 102, 12), "Mean utility change", "label", True, "effect")
+    d.text("effect-note", (180, 173, 102, 12), "Replay effect for p", parent="effect")
+    d.rule("effect-divider", (188, 189, 86, 0.55), "#D9C9A8", "effect")
+    d.text("replay-subject", (180, 194, 102, 12), "Profile split only", parent="effect", ink=d.mid)
+    for key, y, port in [("suff", 159, 0.25), ("nec", 209, 0.75)]:
+        d.arrow(key, "effect", R, (0, port), via=[(170, y), (170, 155 + port * 58)])
     d.arrow("effect", "scorer", T, B, dash=True, hue="lilac")
-    d.text("fit", (238, 108, 48, 35), "Fit once,\nthen freeze", ink=d.mid, align="left")
-    d.text("replay-subject", (184, 220, 98, 16), "Profile split only", ink=d.mid)
-    d.rule("separation-top", (290, 24, 0.55, 36), "#C9D7DF")
-    d.rule("separation-bottom", (290, 74, 0.55, 164), "#C9D7DF")
-    # Each row tests the current packet. A failed test terminates admission for that packet.
+    d.text("fit", (236, 107, 48, 28), "Fit once,\nthen freeze", ink=d.mid, align="left")
+    d.rule("separation-top", (292, 26, 0.55, 33), "#C9D7DF")
+    d.rule("separation-bottom", (292, 73, 0.55, 157), "#C9D7DF")
+    # Each row tests the current packet. Use the same center, height and pitch for all five rows.
     checks = (
         ("cap", "Wire cap met?", "Drop"),
         ("time", "Deadline feasible?", "Drop"),
@@ -148,55 +170,52 @@ def bandmas():
         ("gain", "Net value > 0?", "Drop"),
     )
     for i, (key, test, outcome) in enumerate(checks):
-        y = 53 + i * 41
-        d.shape(key, (311, y, 107, 28), "sky", test, bold=True)
+        y = 54 + i * 38
+        d.shape(key, (302, y, 114, 24), "sky", test, bold=True)
         d.shape(
             key + "-fail",
-            (452, y + 3, 47, 22),
+            (446, y, 54, 24),
             "honey" if outcome == "Defer" else "coral",
             outcome,
             shape="pill",
             size="small",
             bold=True,
         )
-        d.arrow(key, key + "-fail")
-        d.text(key + "-no", (418, y + 1, 34, 11), "No", ink=d.mid)
-        d.text(key + "-yes", (369, y + 28, 23, 13), "Yes", ink=d.mid, align="left")
-        if i:
-            d.arrow(checks[i - 1][0], key, B, T)
-    d.text("per-packet", (303, 23, 196, 19), "Test each packet in ranked order", ink=d.mid)
+        d.condition(d.arrow(key, key + "-fail"), key + "-no", "No", dy=-8)
+        next_step = checks[i + 1][0] if i + 1 < len(checks) else "keep"
+        d.condition(d.arrow(key, next_step, B, T), key + "-yes", "Yes", dx=12, dy=0)
+    d.text("per-packet", (302, 26, 198, 18), "Test each packet in ranked order", ink=d.mid)
     d.arrow("scorer", "cap")
-    d.module("keep", (311, 217, 107, 24), "mint", "Admit packet")
-    d.arrow("gain", "keep", B, T)
+    d.module("keep", (302, 206, 114, 24), "mint", "Admit packet")
     d.arrow("keep", "order")
-    d.text("order", (434, 215.5, 68, 27), "Restore original\norder at end", ink=d.mid)
+    d.text("order", (446, 206, 54, 24), "Restore\ninput order", ink=d.mid)
     return d
 
 
 def idea_graph():
     """EIG sections 3.2–3.3. An illustrative eligible round with three active roles."""
-    d = Figure("idea-graph", "EIG · Parallel edits and commit", "graph", "state-update", 246)
+    d = Figure("idea-graph", "EIG · Parallel edits and commit", "graph", "state-update", 230)
+    # Three equal gutters. Both graphs span precisely the three edit lanes.
     d.header("a", "Shared state", 4, 2, 101)
-    d.header("b", "Parallel edit selection", 120, 2, 235)
-    d.header("c", "State after merging", 371, 2, 129)
+    d.header("b", "Parallel edit selection", 123, 2, 258)
+    d.header("c", "Merged state", 399, 2, 101)
 
     def snapshot(key, x, after=False):
-        d.shape(key, (x, 32, 101, 117), "lilac" if after else "sky")
+        d.shape(key, (x, 36, 101, 112), "lilac" if after else "sky")
         d.text(
             key + "-title",
-            (x, 35, 101, 14),
+            (x, 40, 101, 12),
             "Updated graph" if after else "Frozen graph",
             "label",
             True,
             key,
         )
-        # Node coordinates are identical in both panels. Added dependencies lie on clear chords.
         nodes = {
-            "1": (x + 16, 80, "sky"),
-            "2": (x + 50.5, 59, "sky"),
-            "3": (x + 85, 80, "sky"),
-            "4": (x + 72, 115, "sky"),
-            "5": (x + 29, 115, "sky"),
+            "1": (x + 16, 84, "sky"),
+            "2": (x + 50.5, 63, "sky"),
+            "3": (x + 85, 84, "sky"),
+            "4": (x + 72, 116, "sky"),
+            "5": (x + 29, 116, "sky"),
         }
         d.network(key, nodes, ["21", "32", "43", "53"], diameter=16)
         if after:
@@ -204,124 +223,120 @@ def idea_graph():
                 d.arrow(key + "-" + a, key + "-" + b, None, None, parent=key, dash=True, hue="lilac")
         d.text(
             key + "-note",
-            (x, 129, 101, 14),
+            (x, 130, 101, 12),
             "Two links added" if after else "Encode + activate roles",
             parent=key,
         )
 
     snapshot("snapshot", 4)
-    snapshot("updated", 394, True)
-    d.text("active-roles", (122, 22, 94, 13), "Active role", "small", True)
-    d.text("head", (216, 22, 82, 13), "Edit head output", "small", True)
+    snapshot("updated", 399, True)
+    d.text("active-roles", (123, 21, 96, 12), "Active role", "small", True)
+    d.text("head", (219, 21, 77, 12), "Edit head output", "small", True)
     lanes = [
         ("mechanism", "Mechanism", "proposer", "Support", "31", "mint"),
         ("feasibility", "Feasibility", "critic", "Dependency", "54", "honey"),
         ("novelty", "Novelty", "examiner", "Skip", None, "coral"),
     ]
     for i, (key, title, role, action, pair, hue) in enumerate(lanes):
-        y = 38 + i * 40
-        d.shape(key, (125, y, 169, 32), hue)
-        d.icon(key + "-agent", "agent", 131, y + 6, 20, hue, key)
+        y = 36 + i * 40
+        d.shape(key, (123, y, 173, 32), hue)
+        d.icon(key + "-agent", "agent", 129, y + 6, 20, hue, key)
         d.text(key + "-title", (153, y + 4, 60, 12), title, "label", True, key)
         d.text(key + "-role", (153, y + 16, 60, 12), role, parent=key, ink=d.mid)
-        d.rule(key + "-split", (218, y + 4, 0.55, 24), "#ADBECB", key)
-        d.text(key + "-action", (220, y + 4, 73, 12), action, "label", True, key)
-        # Draw the direction as a connector to avoid a substituted arrow font in the PDF.
+        d.rule(key + "-split", (219, y + 4, 0.55, 24), "#ADBECB", key)
+        d.text(key + "-action", (221, y + 4, 73, 12), action, "label", True, key)
         if pair:
             d.text(key + "-from", (246, y + 16, 7, 12), pair[0], parent=key)
-            d.text(key + "-to", (260, y + 16, 7, 12), pair[1], parent=key)
+            d.text(key + "-to", (262, y + 16, 7, 12), pair[1], parent=key)
             d.arrow(key + "-from", key + "-to", parent=key, thin=True)
         else:
-            d.text(key + "-pair", (220, y + 16, 73, 12), "No patch", parent=key)
-        d.arrow("snapshot", key, (1, (y + 16 - 32) / 117), L)
-    d.module("merge", (314, 62, 59, 40), "lilac", "Merge", "Apply edits")
-    d.arrow("mechanism", "merge", R, (0, 0.25), via=[(304, 54), (304, 72)])
-    d.arrow("feasibility", "merge", R, (0, 0.8))
-    d.arrow("merge", "updated", R, (0, 50 / 117))
-    d.rule("old-key", (305, 123, 13, 0.8), d.mid)
-    d.text("old-label", (323, 117, 64, 13), "Existing link", align="left", ink=d.mid)
+            d.text(key + "-pair", (221, y + 16, 73, 12), "No patch", parent=key)
+        d.arrow("snapshot", key, (1, (y + 16 - 36) / 112), L)
+    d.module("merge", (314, 56, 67, 32), "lilac", "Merge", "Apply edits")
+    # Each nonempty patch bends at the same x and travels 12 pt to the merge port.
+    for key, y, port in [("mechanism", 52, 0.25), ("feasibility", 92, 0.75)]:
+        d.arrow(key, "merge", R, (0, port), via=[(305, y), (305, 56 + port * 32)])
+    d.arrow("merge", "updated", R, (0, 36 / 112))
+    d.rule("old-key", (314, 124, 13, 0.8), d.mid)
+    d.text("old-label", (331, 118, 50, 12), "Existing link", align="left", ink=d.mid)
     for i in range(3):
-        d.rule("new-key-" + str(i), (305 + i * 5, 140, 3, 0.95), d.roles["lilac"]["color"])
-    d.text("new-label", (323, 134, 64, 13), "New link", align="left", ink=d.mid)
-    # The commit head sees a new encoding after the merge, never the pre-merge state.
-    d.module("reencode", (394, 174, 101, 38), "lilac", "Shared encoder", "Re-encode graph")
+        d.rule("new-key-" + str(i), (314 + i * 5, 140, 3, 0.95), d.roles["lilac"]["color"])
+    d.text("new-label", (331, 134, 50, 12), "New link", align="left", ink=d.mid)
+    # A common baseline and equal gaps make the reverse reading order easy to follow.
+    d.module("reencode", (399, 166, 101, 32), "lilac", "Shared encoder", "Re-encode graph")
     d.arrow("updated", "reencode", B, T)
-    d.shape("commit", (236, 160, 95, 66), "honey", "Commit?", shape="diamond", bold=True)
-    d.arrow("reencode", "commit", L, R)
-    d.text("commit-head", (331, 177, 63, 12), "Commit head", ink=d.mid)
-    d.module("synthesis", (129, 174, 78, 38), "mint", "Synthesize", "One proposal")
-    d.group("proposal", (49, 171, 46, 44))
-    d.shape("document", (61, 173, 22, 26), "mint", parent="proposal")
-    for i, w in enumerate([14, 12, 14, 8]):
-        d.rule(f"line-{i}", (65, 178 + 5 * i, w, 0.95), d.mid, "document")
-    d.text("output", (49, 202, 46, 13), "Proposal", "label", True, "proposal")
-    d.arrow("commit", "synthesis", L, R)
+    d.shape("commit", (265, 156, 80, 52), "honey", "Commit?", shape="diamond", bold=True)
+    d.condition(d.arrow("reencode", "commit", L, R), "commit-head", "Commit head")
+    d.module("synthesis", (123, 166, 88, 32), "mint", "Synthesize", "One proposal")
+    d.group("proposal", (34, 161, 41, 42))
+    d.shape("document", (41.5, 161, 26, 26), "mint", parent="proposal")
+    for i, w in enumerate([16, 14, 16, 10]):
+        d.rule(f"line-{i}", (46.5, 166 + 5 * i, w, 0.95), d.mid, "document")
+    d.text("output", (34, 189, 41, 14), "Proposal", "label", True, "proposal")
+    d.condition(d.arrow("commit", "synthesis", L, R), "yes", "Yes", bold=True)
     d.arrow("synthesis", "proposal", L, R)
-    d.text("yes", (208, 177, 27, 12), "Yes", bold=True)
-    d.arrow("commit", "snapshot", B, (0.15, 1), via=[(283.5, 239), (19.15, 239)], dash=True)
+    d.arrow("commit", "snapshot", B, (13 / 101, 1), via=[(305, 224), (17, 224)], dash=True)
     d.text(
-        "continue",
-        (38, 226.5, 220, 11),
-        "No · Reuse the updated graph and encoding next round",
-        ink=d.mid,
+        "continue", (51, 209, 220, 12), "No · Reuse the updated graph and encoding next round", ink=d.mid
     )
     return d
 
 
 def s_dag():
     """S-DAG Algorithm 1 and section 3.3. Five illustrative subjects A–E, four retained."""
-    d = Figure("s-dag", "S-DAG · Graph to expert team", "graph", "graph-mapping", 342, width=85)
+    d = Figure("s-dag", "S-DAG · Graph to expert team", "graph", "graph-mapping", 329, width=85)
     d.header("a", "Predict the subject graph", 4, 2, 233)
-    d.group("question", (3, 33, 37, 44))
-    d.icon("input", "query", 11, 34, 21, "sky", "question")
-    d.text("input-label", (3, 58, 37, 12), "Query", parent="question")
-    d.module("bert", (51, 39, 47, 32), "mint", "BERT", "Encoder")
-    d.module("gnn", (111, 39, 53, 32), "lilac", "GNN", "Decoder")
-    d.group("full", (178, 22, 60, 66))
+    # The 12 pt gutters divide the main modules. The grid has a tight bounding box.
+    d.group("question", (4, 37, 29, 36))
+    d.icon("input", "query", 8, 37, 21, "sky", "question")
+    d.text("input-label", (4, 60, 29, 12), "Query", parent="question")
+    d.module("bert", (45, 39, 47, 32), "mint", "BERT", "Encoder")
+    d.module("gnn", (104, 39, 47, 32), "lilac", "GNN", "Decoder")
+    d.group("full", (171.5, 22, 57, 66))
     labels = "ABCDE"
     for j, letter in enumerate(labels):
-        d.text("col-" + letter, (190 + j * 9, 22, 9, 9), letter, parent="full")
-        d.text("row-" + letter, (180, 31 + j * 9, 10, 9), letter, parent="full")
+        d.text("col-" + letter, (182 + j * 9, 22, 9, 9), letter, parent="full")
+        d.text("row-" + letter, (172, 31 + j * 9, 10, 9), letter, parent="full")
         for i, column in enumerate(labels):
             color = "#90ACBF" if i != j else "#F1F4F7"
-            d.rule("adj-" + letter + column, (191 + j * 9, 32 + i * 9, 7, 7), color, "full")
-    d.text("full-label", (178, 77, 60, 11), "Initial graph", parent="full")
+            d.rule("adj-" + letter + column, (183 + j * 9, 32 + i * 9, 7, 7), color, "full")
+    d.text("full-label", (171.5, 77, 57, 11), "Initial graph", parent="full")
     d.arrow("question", "bert")
     d.arrow("bert", "gnn")
     d.arrow("full", "gnn", L, R)
-    d.module("subjects", (4, 99, 63, 32), "lilac", "Node head", "Select nodes")
-    d.module("edges", (83, 99, 63, 32), "lilac", "Edge head", "Direct links")
-    d.module("profiles", (162, 99, 75, 32), "honey", "LLM profiles", "Skill by subject")
-    d.arrow("gnn", "subjects", (0.27, 1), T, via=[(125.31, 82), (35.5, 82)])
-    d.arrow("gnn", "edges", (0.73, 1), T, via=[(149.69, 90), (114.5, 90)])
-    d.shape("subjects-dag", (4, 146, 142, 66), "sky")
+    d.module("subjects", (4, 94, 67.5, 32), "lilac", "Node head", "Select nodes")
+    d.module("edges", (83.5, 94, 67.5, 32), "lilac", "Edge head", "Direct links")
+    d.module("profiles", (163, 94, 74, 32), "honey", "LLM profiles", "Skill by subject")
+    d.arrow("gnn", "subjects", (5 / 47, 1), T, via=[(109, 82.5), (37.75, 82.5)])
+    d.arrow("gnn", "edges", (13.25 / 47, 1), T)
+    d.shape("subjects-dag", (4, 138, 147, 68), "sky")
     tones = dict(zip("ABCD", ("sky", "mint", "coral", "lilac")))
-    pos = {"A": (22, 184), "B": (75, 168), "C": (75, 200), "D": (128, 184)}
+    pos = {"A": (22.5, 177), "B": (77.5, 162), "C": (77.5, 192), "D": (132.5, 177)}
     links = ["AB", "AC", "BD", "CD"]
-    d.text("chosen", (6, 147, 138, 12), "Selected subjects", bold=True, parent="subjects-dag")
+    d.text("chosen", (4, 140, 147, 12), "Selected subjects", bold=True, parent="subjects-dag")
     d.network("subjects-dag", {k: (x, y, tones[k]) for k, (x, y) in pos.items()}, links, diameter=15)
-    d.arrow("subjects", "subjects-dag", B, ((35.5 - 4) / 142, 0))
-    d.arrow("edges", "subjects-dag", B, ((114.5 - 4) / 142, 0))
-    d.module("assign", (162, 159, 75, 40), "honey", "Match experts", "One per subject")
+    for key, x in [("subjects", 37.75), ("edges", 117.25)]:
+        d.arrow(key, "subjects-dag", B, ((x - 4) / 147, 0))
+    d.module("assign", (163, 161, 74, 32), "honey", "Match experts", "One per subject")
     d.arrow("profiles", "assign", B, T)
-    d.arrow("subjects-dag", "assign")
-    d.header("b", "Route expert responses", 4, 216, 152)
-    d.shape("team", (4, 241, 233, 96), None, stroke="#B8C9D4")
-    d.arrow("assign", "team", B, ((199.5 - 4) / 233, 0))
+    d.arrow("subjects-dag", "assign", (1, 39 / 68), L)
+    d.header("b", "Route expert responses", 4, 212, 147)
+    d.shape("team", (4, 236, 233, 88), None, stroke="#B8C9D4")
+    d.arrow("assign", "team", B, ((200 - 4) / 233, 0))
     d.text(
         "shared-input",
-        (6, 243, 229, 12),
+        (10, 239, 221, 12),
         "Every expert also receives the original query.",
         parent="team",
     )
-    # Matching coordinates and letter codes let readers track the graph in monochrome.
-    for letter, (cx, cy) in {"A": (30, 295), "B": (101, 271), "C": (101, 319), "D": (172, 295)}.items():
+    # Keep B/C on the bisector of A/D, leaving space after the answer label.
+    for letter, (cx, cy) in {"A": (32, 287), "B": (98, 268), "C": (98, 306), "D": (164, 287)}.items():
         key = "expert-" + letter
         d.shape(key, (cx - 20, cy - 13, 40, 26), tones[letter], parent="team")
         d.icon(key + "-icon", "agent", cx - 17, cy - 9, 18, tones[letter], key)
         d.text(key + "-id", (cx + 2, cy - 7, 15, 14), letter, "label", True, key)
     for a, b in links:
         d.arrow("expert-" + a, "expert-" + b, None, None, parent="team")
-    d.text("answer", (204, 286, 32, 18), "Answer", bold=True, parent="team")
+    d.text("answer", (196, 278, 36, 18), "Answer", bold=True, parent="team")
     d.arrow("expert-D", "answer", parent="team")
     return d

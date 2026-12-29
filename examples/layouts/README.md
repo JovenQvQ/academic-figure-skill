@@ -39,3 +39,5 @@ The grid shows candidate connections between distinct subjects. Here the model r
 ## Reuse a layout
 
 Open a copy of the appropriate draw.io page and replace the example relationships with the ones in your method. Move the parent module to keep its labels, icon and attached arrows together. Check the line bends after moving it. To generate the examples from scratch, see the [build instructions](../../README.md#reproduce-and-verify).
+
+For [spacing and alignment](../../skills/academic-figure/references/layouts.md#balance-spacing-and-alignment), follow the shared edges first. In HybridFlow the two inputs to each decision occupy matching columns. In BANDMAS the tests and their outcomes share row centers. The checks in [test_layouts.py](test_layouts.py) read the exported coordinates to verify these relationships.
