@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academic figures · Light palettes and editable diagrams</title>
+<style>
+:root{--ink:#192d40;--muted:#40576a;--line:#cdd7d9;--accent:#075e57;--bg:#f6f7f3;--tint:#e9f1ee}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1100px,92%);margin:24px auto 56px;border-top:4px solid var(--ink)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#913c0a}a,button,input{touch-action:manipulation}
+nav,header,.bar,.links,.tabs,.strip{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+nav,header,.bar{justify-content:space-between}nav{margin:16px 0 31px;font-size:14px}
+.kicker,.num,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font:normal 1em/1.12 Georgia,serif;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(36px,4.8vw,58px)}h2{font-size:clamp(27px,3.4vw,34px)}h3{font-size:23px}
+h2 span{display:inline-block;vertical-align:middle;margin:0 14px 4px 0}
+p{margin:8px 0 0}.lead{color:var(--muted);font-size:18px;max-width:83ch;margin:12px 0 28px}
+section,footer{margin-top:31px;padding-top:23px;border-top:1px solid var(--line)}header{gap:16px;margin-bottom:17px}
+button{appearance:none;color:var(--accent);background:transparent;border:none;line-height:1.4;font-family:inherit;font-weight:600;font-size:14px;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:white}button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.tabs{gap:0;border:1px solid var(--accent);border-radius:5px;overflow:hidden}.bar{font-size:14px}label{cursor:pointer;display:flex;align-items:center;gap:5px}input{accent-color:var(--accent);width:16px;height:16px}
+.paper{display:block;background:white;border:1px solid var(--line);padding:2%}
+img{width:100%;height:auto;display:block}
+figure{margin:0}figcaption,.small,footer,.links{font-size:14px;color:var(--muted)}
+.links{gap:7px 17px}.files{margin:13px 0 7px}
+#scenario.compact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5%}
+#scenario.compact .paper{padding:4%}.paper.gray img{filter:grayscale(1)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-top:23px}
+.row p,.pair p{font-size:15px;color:var(--muted)}.row article{border-top:2px solid var(--line);padding-top:12px}
+.pair{display:grid;gap:25px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair .paper{padding:4%}.pair h3{margin-bottom:9px}.pair .links{margin-top:9px}
+.color{border:1px solid currentColor;border-radius:3px;display:inline-block;width:15px;height:15px;vertical-align:middle;margin:0 5px 2px 0}
+#icons .paper{padding:2% 5%}pre{overflow-x:auto;background:var(--tint);padding:14px;color:#153a36;font-size:13px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+details{margin-top:21px;border-top:1px solid var(--line);padding-top:16px}
+.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 30px}
+.sources p{font-size:15px}.sources a{font-weight:600;display:block}
+footer p{max-width:109ch}.prompt{margin-top:20px;background:var(--tint);border-left:3px solid var(--accent);padding:13px 17px;font-size:15px}
+.prompt strong{color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:780px){.pair,.sources,.row,#scenario.compact{grid-template-columns:1fr;gap:20px}.lead{font-size:16px}nav{margin-bottom:22px}.paper,#scenario.compact .paper{padding:2%}.tabs button{font-size:13px;padding:9px 10px}main{margin-top:14px}.row{gap:10px}.row article{border:0;padding-top:2px}section{margin-top:25px;padding-top:18px}header{align-items:flex-start;gap:12px}.bar{gap:10px}.links{gap:6px 14px}h3{font-size:21px}.sources{gap:10px}}
+@media print{main{width:100%;margin:0}body{background:white}nav,.links,.bar,.prompt,details{display:none}#plots{break-before:page}section,.row{break-inside:avoid}.pair,.sources{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:repeat(3,1fr)}h1{font-size:36px}}
+body{background:#fafbf9;color:#314257}
+main{border-top-color:#b4dacf}
+nav{margin:14px 0 21px}
+h1{font-size:clamp(35px,4.5vw,52px)}
+.lead{font-size:17px;margin:9px 0 18px}
+section{margin-top:23px;padding-top:19px}
+.tabs{border-color:#b7cccb;border-radius:6px}
+.tabs button[aria-pressed=true]{background:#d5f1e9;color:#154c46}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.palette button{border:1px solid #ced8dc;color:#35465c;background:white;padding:10px 11px;min-width:0;border-radius:7px;text-align:left}
+.palette button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 1px #27665e;border-color:#27665e}
+.palette button[aria-pressed=true] b::after{content:"✓";float:right;color:#075e57}
+.palette button span{display:flex;gap:3px;margin:7px 0 0}
+.palette i{display:block;flex:1;height:17px;border-radius:3px}
+#definition{min-height:24px;margin:11px 0 14px;font-size:15px}
+.fileMain{display:inline-block;text-decoration:none;background:#e4f3ec;border:1px solid #adcec5;color:#125b53;border-radius:6px;font-weight:600;padding:8px 14px}
+.fileMain:hover{background:#d1ede3;color:#125b53}
+#swatchTable{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#swatchTable table{width:100%;table-layout:fixed;border-spacing:4px 5px;font-size:14px}
+#swatchTable th{text-align:center;font-weight:600;font-size:13px}
+#swatchTable th:first-child{text-align:left;width:17%}
+#swatchTable td{padding:0}
+#swatchTable button{display:block;width:100%;font:13px/1.4 ui-monospace,monospace;letter-spacing:-.02em;padding:11px 1px;border-radius:4px}
+#swatchTable button:hover{box-shadow:0 0 0 2px #314257}
+#swatchTable button:focus-visible{outline:2px solid #075e57;outline-offset:2px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:13px}
+.pick input{width:91px;font:15px ui-monospace,monospace;color:#314257;text-align:center;background:white;border:1px solid #9bb3bd;border-radius:4px;padding:8px;height:auto}
+#hint{font-size:14px;color:#365768}
+#copybox{display:flex;align-items:center;gap:8px;margin-right:4px}
+#chip{width:32px;height:32px;background:#C0F1D9;border:1px solid #0002;border-radius:4px}
+#icons .paper{padding:1.7% 2%}
+.paper{border-radius:5px}
+#noIcons{font-size:14px;margin:3px 0 12px}
+@media(max-width:880px){.palette{grid-template-columns:repeat(3,1fr)}#swatchTable{grid-template-columns:1fr;gap:0}.palette button{font-size:13px;padding:9px}.palette button span{margin:4px 0 0}.palette i{height:13px}}
+@media(max-width:510px){.palette{gap:6px}.palette button{font-size:12px;padding:7px}#swatchTable table{border-spacing:2px 3px}#swatchTable button{font-size:clamp(9px,2.82vw,12px);padding:10px 0}#swatchTable th{font-size:11px}.fileMain{font-size:14px}#definition{font-size:14px}.links{gap:8px 12px}.kicker{font-size:11px}.tabs button{padding:8px}}
+@media print{.palette,.fileMain,.pick,#noIcons{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<nav><span class="kicker">Academic figures &nbsp; / &nbsp; Visual style</span><div class="links">
+<a href="../../skills/academic-figure/references/style.md">Protocol</a><a href="#colors">64 colors</a><a href="#icons">Icons</a><a href="#plots">Plots</a><a href="../retrieval/index.html">Worked examples</a><a href="#build">Reproduce</a></div></nav>
+<h1>Light colors for research figures</h1>
+<p class="lead">Compare six ways to color the same diagram. Colored modules use 75% transparency. Text and outlines stay sharp. Each diagram is editable in draw.io.</p>
+<div class="links"><a class="fileMain" href="figures/HybridFlow.drawio" download>Download all 16 draw.io pages</a><a href="#colors">Copy a color</a><a href="#icons">Replace an icon</a></div>
+<section>
+<header><h2><span class="num">01</span>HybridFlow</h2>
+<div class="bar"><div class="tabs" role="group" aria-label="Placement width">
+<button data-variant="wide" aria-pressed="true">178 mm · Wide</button>
+<button data-variant="column" aria-pressed="false">85 mm · Column</button></div>
+<label><input id="gray" type="checkbox">Grayscale</label></div></header>
+<div class="palette" id="options" role="group" aria-label="Diagram palette"></div>
+<p id="definition" aria-live="polite"></p>
+<figure>
+<div id="scenario">
+<a class="paper" id="frame" href="figures/wide.png"><img id="hero" src="figures/wide.png" alt="The planner decomposes a query into a dependency graph. If a ready subtask's utility exceeds the adaptive threshold, the router chooses the cloud LLM. Otherwise it chooses the edge SLM."></a>
+<aside id="explain" hidden><span class="tag">Single-column placement</span><h3>Stack the stages</h3>
+<p>Follow the ready subtask down from the graph into the router. The branch labels move with the arrows. The type stays at the same reading size.</p>
+<p>Simply shrinking the wide figure to 85 mm would turn an 8.5 pt label into about 4.1 pt. The new layout keeps that label near 8.5 pt.</p>
+<p class="small">The browser fits the preview to your screen. Open the PDF to check its physical dimensions.</p></aside>
+</div>
+<div class="links files"><a class="fileMain" id="source" href="figures/wide.drawio" download>Edit Garden in draw.io</a><a id="empty" href="figures/blank-wide.drawio" download>Garden with space for your icons</a><a id="plan" href="figures/wide.json">Style settings</a><a id="pdf" href="figures/wide.pdf">Vector PDF</a><a href="https://jiangwen-dong.github.io/images/publications/hybridflow.svg">Original figure</a></div>
+<figcaption><strong>HybridFlow, simplified.</strong> A four-node graph illustrates possible dependencies. The decision follows <a href="https://arxiv.org/pdf/2512.22137">Algorithm 1</a>. The overview stops at executor selection and omits embedding, calibration and later budget updates. Grayscale affects the on-screen preview only.</figcaption>
+</figure>
+<div class="row">
+<article><h3>Distinguish modules</h3><p>Choose Garden, Lagoon or Sorbet to follow individual parts of a pipeline. Keep a module’s hue stable when it appears in another panel.</p></article>
+<article><h3>Group stages</h3><p>Choose Porcelain or Grove for a long pipeline. Each stage has a pale background, so the boundaries stay clear as steps are added.</p></article>
+<article><h3>Highlight one choice</h3><p>Choose Focus to draw attention to the router. The two labeled branches show that a tie goes to the edge, even in grayscale.</p></article>
+</div></section>
+<section id="colors">
+<header><h2><span class="num">02</span>16 hues, four uses</h2>
+<div class="links"><a href="../../skills/academic-figure/assets/colors.drawio" download>Editable color sheet</a><a href="../../skills/academic-figure/assets/palettes.json" download>Palette JSON</a></div></header>
+<p>These swatches show the base colors at full strength. Use the palest tone behind a group. Apply the module tone at 25% fill opacity on white. Reserve the brighter detail color for small areas, such as the screen of a device. The last column is for strokes and data lines.</p>
+<div class="pick"><div class="strip"><div id="copybox"><span id="chip"></span><input id="code" value="#C0F1D9" aria-label="Selected hex color" readonly></div><span id="hint" role="status">Click any swatch to copy its hex value.</span></div><a class="small" href="figures/colors.png">Open full-size sheet</a></div>
+<div id="swatchTable"></div>
+<p class="small">The palette uses a common set of <a href="https://www.w3.org/TR/css-color-4/#ok-lab">OKLCH</a> lightness targets. Chroma is reduced to keep colors in sRGB. Similar lightness keeps peer modules visually balanced. Their labels and shapes remain essential in grayscale. This approach draws on <a href="https://colorbrewer2.org/learnmore/schemes_full.html">ColorBrewer’s qualitative schemes</a> and <a href="https://sronpersonalpages.nl/~pault/">Paul Tol’s advice on pale fills</a>. The swatches here are original.</p>
+</section>
+<section id="icons"><header><h2><span class="num">03</span>Replaceable icons</h2>
+<div class="links"><a href="../../skills/academic-figure/assets/symbols.drawio" download>Eight native draw.io icons</a><a href="figures/blank-wide.drawio" download>Open slots · 178 mm</a><a href="figures/blank-column.drawio" download>Open slots · 85 mm</a></div></header>
+<a class="paper" href="figures/symbols.png"><img src="figures/symbols.png" alt="Agent, query, message, packet stack, stopwatch, router, edge laptop with a chip and cloud server."></a>
+<div class="row">
+<article><h3>Change a color</h3><p>Select the individual icon inside its module. The fill color controls its accent. The stroke color controls the outline.</p></article>
+<article><h3>Swap a shape</h3><p>Drag a new library shape onto the icon and release on the <a href="https://www.drawio.com/docs/manual/shapes/replace-shapes/">replace symbol</a>. The arrows attach to the surrounding module, so its links survive an icon edit.</p></article>
+<article><h3>Use your own artwork</h3><p>Open either “Your icons” page in the full file. Each destination has room for a square icon on the left. Drop one into the module and leave the words in place.</p></article>
+</div>
+</section>
+<section id="plots">
+<header><h2><span class="num">04</span>Keep the data fixed</h2><div class="links"><a href="../retrieval/data/summary.csv" download>Source counts</a><a href="build.py" download>Plot code</a></div></header>
+<div class="pair">
+<figure><h3>Color</h3><a class="paper" href="figures/color.png"><img src="figures/color.png" alt="Block sum has higher exact-neighbor recall than top-left sampling at all six shortlist sizes."></a><div class="links"><a href="figures/color.pdf">Vector PDF</a><a href="figures/color.csv" download>Plotted values</a><a href="figures/color.json">Style settings</a></div></figure>
+<figure><h3>Monochrome</h3><a class="paper" href="figures/print.png"><img src="figures/print.png" alt="The same twelve data points, distinguished by solid lines and circles versus dashed lines and open squares."></a><div class="links"><a href="figures/print.pdf">Vector PDF</a><a href="figures/print.csv" download>Plotted values</a><a href="figures/print.json">Style settings</a></div></figure>
+</div>
+<p><b>Same twelve points, same axes.</b> In this separate retrieval example, recall is the fraction of the exact five nearest neighbors recovered across 1,797 queries. Each step doubles the shortlist size. Both plots use DejaVu Sans, 8.5 pt axis titles and 7.5 pt ticks at 85 mm.</p>
+<p class="small">The color version uses the Blue and Coral line colors above, with pale coral inside the squares. Marker shape and line pattern preserve series identity in print. Smaller markers keep the two rightmost observations separate. See the <a href="../retrieval/index.html">experiment and paired analysis</a> for the method and counts.</p>
+</section>
+<section><header><h2><span class="num">05</span>Patterns from the papers</h2><a href="https://jiangwen-dong.github.io/">Jiangwen Dong’s publications</a></header>
+<div class="sources">
+<p><a href="https://jiangwen-dong.github.io/images/publications/hybridflow.svg">HybridFlow</a>Two named stages establish the reading order. Put the resource input next to the decision it affects.</p>
+<p><a href="https://jiangwen-dong.github.io/images/publications/bandmas.svg">BANDMAS</a>A repeated packet shape helps readers track the same unit from message decomposition to selection.</p>
+<p><a href="https://jiangwen-dong.github.io/images/publications/evolving-idea-graphs.svg">Evolving Idea Graphs</a>Use the relation key to distinguish support from contradiction. Leave group borders quiet so dashes retain a single meaning.</p>
+<p><a href="https://jiangwen-dong.github.io/images/publications/s-dag.svg">S-DAG</a>Reuse subject colors across nodes and agents. Add subject labels for a reader who cannot distinguish the hues.</p>
+</div>
+<p class="prompt"><strong>Try it in Codex</strong> &nbsp; Use $academic-figure to draw the method in my draft at 85 mm. Choose the type and colors from the other figures, show where each decision is made, and check the result in grayscale.</p>
+<details id="build"><summary>Reproduce and check these examples</summary>
+<p>The selector uses Python 3.9+ and the standard library. The full examples also use <a href="../../requirements.txt">these Python packages</a>, Georgia, draw.io Desktop and Poppler’s pdftoppm. Run from the styles directory. Use a new output folder to protect manual edits.</p>
+<pre>python3 ../../skills/academic-figure/scripts/figure_style.py routing --width-mm 85 --keys planner dag router cloud edge --palette garden --fill-opacity 25 --style routing-theme.json --preset none --strict
+python3 build.py fresh
+python3 test_style.py</pre>
+<p>The <a href="routing-theme.json">type settings</a> keep Georgia at 9.5 pt for headings, 8.5 pt for labels and 7.5 pt for notes. The <a href="../../skills/academic-figure/scripts/figure_style.py">selector</a> resolves colors. <a href="colors.py">Color formulas</a> and <a href="symbols.py">icon geometry</a> reproduce the library assets. The <a href="test_style.py">tests</a> check the shipped files and selector behavior.</p>
+</details></section>
+<footer><p>Check the target journal before submission. <a href="https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/">Nature</a> and <a href="https://journals.plos.org/plosone/s/figures">PLOS ONE</a> prescribe different font sizes. The <a href="../../skills/academic-figure/references/style.md">full protocol</a> documents the typography, contrast checks, colormap choices and icon rules.</p>
+<p>Retrieval data adapted from E. Alpaydin and C. Kaynak, <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../retrieval/data/SOURCE.md">Data provenance</a></p></footer>
+</main>
+<script src="figures/colors.js"></script>
+<script>
+const get=id=>document.getElementById(id);
+const detail={
+ garden:"Garden uses mint for planning, lilac for the graph, honey for routing, sky for the cloud and coral for the edge.",
+ lagoon:"Lagoon brings related modules closer in color. Use the module names and shapes to follow the flow.",
+ sorbet:"Sorbet uses warmer fills for planning, the graph and routing. Two contrasting destinations close the sequence.",
+ porcelain:"Porcelain separates decomposition and routing with blue and peach backgrounds. Individual modules stay white.",
+ grove:"Grove groups the stages on mint and lilac backgrounds. The same hue follows each stage through its modules.",
+ focus:"Focus highlights the routing decision in coral. The surrounding steps recede into a soft gray."
+};
+let scheme="garden",width="wide";
+function render(){
+ const single=width==="column";
+ const tag=scheme==="garden"?width:scheme+"-"+width;
+ const file="figures/"+tag;
+ get('definition').textContent=detail[scheme];
+ get('scenario').classList.toggle('compact',single);
+ get('explain').hidden=!single;
+ get('hero').src=file+'.png';
+ get('frame').href=file+'.png';
+ get('source').href=file+'.drawio';
+ get('source').textContent='Edit '+scheme[0].toUpperCase()+scheme.slice(1)+' in draw.io';
+ get('plan').href=file+'.json';
+ get('pdf').hidden=scheme!=="garden";
+ get('pdf').href='figures/'+width+'.pdf';
+ get('empty').href='figures/blank-'+width+'.drawio';
+ document.querySelectorAll('[data-variant]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.variant===width)));
+ document.querySelectorAll('[data-scheme]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.scheme===scheme)));
+}
+for(const [name,recipe] of Object.entries(library.schemes)){
+ const b=document.createElement('button'), title=document.createElement('b'), strip=document.createElement('span');
+ b.dataset.scheme=name;
+ b.setAttribute("aria-label",name+" palette");
+ title.textContent=name[0].toUpperCase()+name.slice(1);
+ let names=Object.values(recipe.modules);
+ if(recipe.treatment==='stages') names=[...new Set(names)];
+ names.forEach(h=>{
+   const sw=document.createElement("i");
+   sw.style.background=library.hues[h][recipe.treatment==='focus' && h==='slate'?'wash':'fill'];
+   strip.append(sw);
+ });
+ b.append(title,strip);
+ b.addEventListener('click',()=>{scheme=name;render()});
+ get('options').append(b);
+}
+document.querySelectorAll('[data-variant]').forEach(el=>el.addEventListener('click',()=>{width=el.dataset.variant;render()}));
+get('gray').addEventListener('change',e=>get('frame').classList.toggle('gray',e.target.checked));
+render();
+const levels={wash:'Stage',fill:'Module',accent:'Detail',line:'Line'};
+const entries=Object.entries(library.hues);
+for(let start of [0,8]){
+ const table=document.createElement('table');
+ table.setAttribute('aria-label','Color families '+(start+1)+' to '+(start+8));
+ const head=table.createTHead().insertRow();
+ for(const text of ['Hue',...Object.values(levels)]){
+   const title=document.createElement('th');
+   title.scope='col';title.textContent=text;head.append(title);
+ }
+ const body=table.createTBody();
+ for(const [name,colors] of entries.slice(start,start+8)){
+   const row=body.insertRow(), title=document.createElement('th');
+   title.textContent=name[0].toUpperCase()+name.slice(1);title.scope='row';row.append(title);
+   for(const [tone,hex] of Object.entries(colors)){
+     const b=document.createElement('button');
+     b.style.background=hex;
+     b.style.color=tone==='line'?'white':library.ink;
+     b.textContent=hex;
+     const label=title.textContent+' · '+levels[tone]+' · '+hex;
+     b.title='Copy '+label;
+     b.setAttribute('aria-label',b.title);
+     b.addEventListener('click',async()=>{
+       get('chip').style.background=hex;
+       get('code').value=hex;
+       try{await navigator.clipboard.writeText(hex);get('hint').textContent='Copied '+label}
+       catch{get('code').focus({preventScroll:true});get('code').select();get('hint').textContent='Selected '+label+'. Press Ctrl+C or ⌘C to copy.'}
+     });
+     row.insertCell().append(b);
+   }
+ }
+ get('swatchTable').append(table);
+}
+</script>
+</body></html>

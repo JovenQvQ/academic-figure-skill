@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortlist retrieval · Academic figure examples</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f40;--accent:#076558;--line:#ccd8d5;--faint:#eef3ef;--muted:#476073}
+body{margin:0;background:#f7f8f4;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1180px,92%);margin:auto;padding:30px 0 56px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.038em;line-height:1.12}
+h1{font-size:clamp(37px,4.6vw,60px);margin:25px 0 14px}
+h2{font-size:clamp(30px,3vw,42px);margin:10px 0 12px}
+p{margin:0 0 13px}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover,button:hover{color:#9f4714}
+nav,.tools,.links,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+nav,.tools{justify-content:space-between}
+nav{border-top:4px solid #123f43;padding-top:13px}
+.meta,nav,.step{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase}
+.meta{color:#9e4518}
+.lead{font-size:19px;max-width:87ch}
+.tools{margin:26px 0 13px;gap:12px}
+.actions{gap:5px}
+button{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink);border:1px solid transparent;border-radius:4px;padding:12px 17px;background:#e8eeeb}
+button[aria-pressed=true]{background:#11574f;color:white}
+#compare{background:transparent;border-color:#8a9d98;padding:9px 14px;font-size:14px}
+#compare[aria-pressed=true]{background:#fbeedc;border-color:#b56d35;color:#70330c}
+[hidden]{display:none!important}
+.sheet{display:grid;grid-template-columns:minmax(0,3.45fr) minmax(240px,1fr);align-items:start;gap:22px}
+.paper{display:block;padding:2.2%;border:1px solid var(--line);background:white;position:relative;cursor:zoom-in}
+img{display:block;width:100%;height:auto}
+.mark{position:absolute;border:2px solid #bd541c;border-radius:5px;box-shadow:0 0 0 2px #fff8;pointer-events:none;display:none}
+.focus .mark{display:block}
+#rank{left:57.8%;top:19.45%;width:11.6%;height:6%}
+#axis{left:20.6%;top:90%;width:16.1%;height:4.9%}
+aside{border-top:3px solid #326f68;padding:13px 1px 0}
+aside h3{font-size:19px;line-height:1.3;letter-spacing:-.015em;margin:5px 0 11px}
+aside p,aside li{font-size:15px}
+aside ul{margin:0;padding:0 0 0 1.12em}
+aside li{margin:6px 0}
+.rule{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.links{font-size:14px;margin:11px 0;gap:6px 16px}
+.small,figcaption,footer{color:var(--muted);font-size:14px}
+figcaption{max-width:102ch;margin:13px 0}
+figure{margin:0;min-width:0}
+section,footer{border-top:1px solid var(--line);padding-top:27px;margin-top:32px}
+blockquote{margin:8px 0 12px;font-size:15px;line-height:1.5}
+details{margin-top:13px;padding:10px 13px;background:var(--faint)}
+summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:15px}
+details p{margin:10px 0;font-size:14px}
+details img{background:white;padding:8px;margin:8px 0}
+code,pre{font:13px/1.55 ui-monospace,Menlo,monospace}
+pre{background:#fff;padding:15px;overflow:auto}
+.stats{list-style:none!important;padding:0!important}
+.stats li{display:flex;align-items:baseline;gap:11px;border-bottom:1px solid var(--line);padding:6px 0 11px}
+.stats em{font:normal 30px/1.2 Georgia,serif;letter-spacing:-.04em;min-width:2em;color:var(--accent);font-variant-numeric:tabular-nums}
+footer p{max-width:108ch}
+@media(max-width:870px){.sheet{grid-template-columns:1fr;gap:10px}aside{border-top:1px solid var(--line)}button{font-size:14px;padding:10px 11px}.actions{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.actions button{height:100%}main{padding-top:15px}details img{max-width:470px}.tools{margin-top:17px}.lead{font-size:17px}.step{display:none}}
+@media print{.tools,nav,details,.links{display:none}body{background:white}.sheet{display:block}aside{display:none}main{width:100%;padding:0}section{break-before:page}footer{font-size:11px}h1{font-size:28px}h2{font-size:23px}.lead{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>Academic figure &nbsp; / &nbsp; Worked examples</span><span class="links"><a href="../styles/index.html">Style guide</a><a href="../../skills/academic-figure/SKILL.md">Skill</a><a href="../../docs/workflow.html">Workflow</a><a href="#pairs">Paired analysis</a><a href="#reproduce">Reproduce</a></span></nav>
+<h1>How many neighbors survive a shortlist?</h1>
+<p class="lead">Two methods compress a handwritten digit before searching 3,823 examples. With 40 candidates, block sums recovered <strong>90.8%</strong> of the exact nearest neighbors. Sampling one cell per block recovered <strong>75.6%</strong>.</p>
+<div class="tools">
+<div class="actions" role="group" aria-label="Figure version">
+<button type="button" data-mode="original" aria-pressed="true"><span class="step">01 &nbsp;</span>From scratch</button>
+<button type="button" data-mode="matched" aria-pressed="false"><span class="step">02 &nbsp;</span>Match a reference</button>
+<button type="button" data-mode="revised" aria-pressed="false"><span class="step">03 &nbsp;</span>Revise two labels</button>
+</div>
+<button id="compare" type="button" aria-pressed="false" hidden>Show previous version</button>
+</div>
+<div class="sheet">
+<figure>
+<a class="paper" id="frame" href="original/figure.png" title="Open full-size PNG">
+<img id="main" src="original/figure.png" width="2103" height="1430" alt="A query digit is compressed by block sums or top-left sampling. Recall increases for larger shortlists, and block sums recover more neighbors on average in each digit group at k equals 40.">
+<span class="mark" id="rank"></span><span class="mark" id="axis"></span>
+</a>
+<div class="links"><a id="pdf" href="original/figure.pdf">Vector PDF</a><a id="source" href="original/method.drawio" download>Editable draw.io</a><a href="figures.py" download>Plot code</a><a id="values" href="original/marks.csv" download>Plotted values</a><a href="data/summary.csv" download>Counts and denominators</a></div>
+<figcaption><strong>Figure 1.</strong> <b>a</b> Each row is a separate search. For the sixth test query, colored results are among the exact five nearest gallery items. Gray results fall outside that set. <b>b</b> Mean recall across 1,797 queries. Each step doubles the shortlist size. <b>c</b> The dots compare descriptors within each digit group at <i>k</i> = 40. Horizontal lines connect the two estimates for the same digit.</figcaption>
+</figure>
+<aside aria-live="polite">
+<div id="original">
+<span class="meta">From scratch</span>
+<h3>Start with the search process</h3>
+<blockquote>“Explain how we shortlist and rerank the digits. Show how recall changes with the candidate count and the digit.”</blockquote>
+<p>The top path carries the original features into reranking. The two parallel rows show alternative ways of calculating the shortlist.</p>
+<p class="rule"><strong>What to check</strong></p>
+<ul><li>Nine connectors are attached to their components.</li><li>The query and its neighbors are editable grids built from the actual rows.</li><li>All 32 plotted points agree with their source counts.</li></ul>
+</div>
+<div id="matched" hidden>
+<span class="meta">Reference match</span>
+<h3>Reuse the visual language</h3>
+<blockquote>“Adopt the earlier figure’s violet and orange palette, square corners and marker styles. Preserve our retrieval logic and measurements.”</blockquote>
+<p>Colors follow method identity across all three panels. The measured values, axis limits and branch structure were retained.</p>
+<details open><summary>Style references</summary>
+<p>From the earlier synthetic exercise. Only visual choices carry over.</p>
+<a href="reference/method.png"><img src="reference/method.png" alt="Reference diagram with square corners and orange emphasis"></a>
+<a href="reference/results.png"><img src="reference/results.png" alt="Synthetic violet dotted curve with squares and orange solid curve with diamonds"></a>
+</details>
+</div>
+<div id="revised" hidden>
+<span class="meta">Local revision</span>
+<h3>Confine the edit to two labels</h3>
+<blockquote>“Rename Rerank to Exact rerank, and Candidates (k) to Shortlist size (k). Leave the rest alone.”</blockquote>
+<p>The outlines mark the edited areas in this viewer. They are absent from the exported figures.</p>
+<p class="rule"><strong>What changed</strong></p>
+<ul><li>One XML label field changed. The other 779 cells stayed identical.</li><li>The x-axis label changed. All 32 plotted coordinates stayed identical.</li><li>At 300 dpi, zero pixels changed outside the two label regions.</li></ul>
+</div>
+<p class="rule small" id="status">Showing the original figure at 178 × 121 mm in the PDF.</p>
+</aside>
+</div>
+<section id="pairs">
+<span class="meta">Follow-up analysis &nbsp; / &nbsp; Matplotlib</span>
+<h2>Did every query benefit?</h2>
+<p class="lead">The overall average hides 163 queries where a single sampled cell per block led to more exact neighbors. Pairing the two outcomes for each query makes these cases visible.</p>
+<div class="sheet">
+<figure>
+<a class="paper" href="paired/figure.png" title="Open full-size PNG"><img src="paired/figure.png" width="2103" height="969" alt="A count matrix and signed differences show 919 queries with more hits using block sums, 715 ties and 163 with fewer."></a>
+<div class="links"><a href="paired/figure.pdf">Vector PDF</a><a href="paired.py" download>Plot code</a><a href="paired/counts.csv" download>36 cell counts</a><a href="data/per_query.csv" download>Per-query data</a></div>
+<figcaption><strong>Figure 2.</strong> Each query contributes once at <i>k</i> = 40. <b>a</b> The numbers give query counts. Color encodes the direction of the difference, with ties on the diagonal. <b>b</b> Each bar sums a diagonal of the matrix. A positive difference favors block sums.</figcaption>
+</figure>
+<aside>
+<span class="meta">1,797 paired queries</span>
+<h3>Block sums recovered</h3>
+<ul class="stats"><li><em>919</em>more neighbors</li><li><em>715</em>the same number</li><li><em>163</em>fewer neighbors</li></ul>
+<p class="small">For example, 393 queries recovered all five neighbors with block sums and four with top-left sampling. These contribute to the +1 bar.</p>
+</aside>
+</div>
+</section>
+<section id="reproduce">
+<h2>Evidence and reproducibility</h2>
+<p>For each test query, the reference set consists of the five closest training items using all 64 features. Each method summarizes the same sixteen 2 × 2 blocks in both query and gallery. It shortlists the nearest <i>k</i> items and reranks those candidates using the full features. All searches use squared Euclidean distance, with ties resolved by training row order.</p>
+<p>Recall@5 is the overlap with the exact five divided by five. Digit labels serve only to group the results. At <i>k</i> = 40, the counts are 8,156 and 6,795 hits across 8,985 neighbor slots. These are descriptive results on a fixed test split. Multiple queries come from the same writer. The figures make no population or statistical significance claim.</p>
+<details><summary>Rebuild and verify the examples</summary>
+<p>In the extracted package, use Python 3.12 and a <code>pdftoppm</code> executable on your PATH. From the folder containing this page, run the following in an isolated environment. This regenerates the derived data, plots and previews in place. Keep a copy of any edits.</p>
+<pre>python -m pip install -r ../../requirements.txt
+python experiment.py
+python figures.py
+python paired.py
+python verify.py --previews
+python test_checks.py</pre>
+<p>The plots use the supplied vector diagram exports. To rebuild the native diagram sources in a new folder, run <code>python diagram.py fresh</code>. To edit by hand, work on a copy of the existing .drawio file. Use draw.io Desktop to re-export each updated method panel with the same crop and four-unit border before running figures.py again. For example, run <code>drawio -x -f pdf --crop -b 4 -o revised/method.pdf revised/method.drawio</code> from the retrieval folder.</p>
+<p>The independent check computes the rank of each exact neighbor from direct feature differences. It verifies all 21,564 query outcomes, the plotted values, paired counts, native connector structure, PDF dimensions and the two changed regions. The checks target these supplied examples. Intentional changes to the experiment need new expectations.</p>
+<p><a href="experiment.py" download>Experiment</a> · <a href="diagram.py" download>Diagram generator</a> · <a href="verify.py" download>Verification</a> · <a href="../../requirements.txt" download>Dependencies</a></p>
+</details>
+</section>
+<footer><p>Data from E. Alpaydin and C. Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The retrieval experiment, derived tables and visualizations were created for this demonstration. <a href="data/SOURCE.md">Data notes</a> · <a href="data/optdigits.zip" download>Training and test files</a></p></footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const modes = ["original", "matched", "revised"];
+const titles = ["original", "reference-matched", "revised"];
+let mode = 0, previous = false;
+function show() {
+  const view = mode - Number(previous);
+  const dir = modes[view];
+  for(const button of document.querySelectorAll("[data-mode]")) {
+    button.setAttribute("aria-pressed",String(button.dataset.mode === modes[mode]));
+    get(button.dataset.mode).hidden = button.dataset.mode !== modes[mode];
+  }
+  get("compare").hidden = mode === 0;
+  get("compare").textContent = previous ? "Return to current version" : "Show previous version";
+  get("compare").setAttribute("aria-pressed",String(previous));
+  get("frame").classList.toggle("focus",mode===2);
+  get("main").src = get("frame").href = dir + "/figure.png";
+  get("pdf").href = dir + "/figure.pdf";
+  get("source").href = dir + "/method.drawio";
+  get("values").href = dir + "/marks.csv";
+  get("status").textContent = "Showing the " + titles[view] + " figure. The links below it follow the displayed version.";
+}
+for (const button of document.querySelectorAll("[data-mode]")) {
+  button.addEventListener("click",()=>{mode=modes.indexOf(button.dataset.mode); previous=false; show()});
+}
+get("compare").addEventListener("click",()=>{previous=!previous; show()});
+</script>
+</body></html>

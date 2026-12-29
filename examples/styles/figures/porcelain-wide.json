@@ -1,0 +1,143 @@
+{
+  "kind": "routing",
+  "mode": "new",
+  "width_mm": 178,
+  "layout": "stages with a fork",
+  "palette": "porcelain",
+  "treatment": "stages",
+  "icon_candidates": [
+    "edge",
+    "cloud"
+  ],
+  "preset": null,
+  "mono": false,
+  "theme": {
+    "family": "Georgia",
+    "paper": "#FFFFFF",
+    "ink": "#314257",
+    "secondary": "#516478",
+    "sizes_pt": {
+      "panel": 10,
+      "stage": 9.5,
+      "label": 8.5,
+      "small": 7.5
+    },
+    "roles": {
+      "planner": {
+        "color": "#3A73B7",
+        "fill": "#FFFFFF",
+        "marker": "o",
+        "line": "-",
+        "wash": "#EEF5FF",
+        "accent": "#98C6FF",
+        "hue": "blue"
+      },
+      "dag": {
+        "color": "#3A73B7",
+        "fill": "#FFFFFF",
+        "marker": "s",
+        "line": "--",
+        "wash": "#EEF5FF",
+        "accent": "#98C6FF",
+        "hue": "blue"
+      },
+      "router": {
+        "color": "#A75A21",
+        "fill": "#FFFFFF",
+        "marker": "^",
+        "line": "-.",
+        "wash": "#FFF1E9",
+        "accent": "#FCAE7D",
+        "hue": "peach"
+      },
+      "cloud": {
+        "color": "#A75A21",
+        "fill": "#FFFFFF",
+        "marker": "D",
+        "line": ":",
+        "wash": "#FFF1E9",
+        "accent": "#FCAE7D",
+        "hue": "peach"
+      },
+      "edge": {
+        "color": "#A75A21",
+        "fill": "#FFFFFF",
+        "marker": "o",
+        "line": "-",
+        "wash": "#FFF1E9",
+        "accent": "#FCAE7D",
+        "hue": "peach"
+      }
+    }
+  },
+  "active_roles": [
+    "planner",
+    "dag",
+    "router",
+    "cloud",
+    "edge"
+  ],
+  "contrast": {
+    "ink on paper": 10.256,
+    "secondary on paper": 6.098,
+    "planner mark on paper": 4.866,
+    "planner mark on fill": 4.866,
+    "planner text on fill": 10.256,
+    "planner text on wash": 9.348,
+    "planner links on wash": 5.558,
+    "planner outline on detail": 5.791,
+    "dag mark on paper": 4.866,
+    "dag mark on fill": 4.866,
+    "dag text on fill": 10.256,
+    "dag text on wash": 9.348,
+    "dag links on wash": 5.558,
+    "dag outline on detail": 5.791,
+    "router mark on paper": 5.088,
+    "router mark on fill": 5.088,
+    "router text on fill": 10.256,
+    "router text on wash": 9.285,
+    "router links on wash": 5.52,
+    "router outline on detail": 5.612,
+    "cloud mark on paper": 5.088,
+    "cloud mark on fill": 5.088,
+    "cloud text on fill": 10.256,
+    "cloud text on wash": 9.285,
+    "cloud links on wash": 5.52,
+    "cloud outline on detail": 5.612,
+    "edge mark on paper": 5.088,
+    "edge mark on fill": 5.088,
+    "edge text on fill": 10.256,
+    "edge text on wash": 9.285,
+    "edge links on wash": 5.52,
+    "edge outline on detail": 5.612
+  },
+  "notes": [],
+  "warnings": [],
+  "stroke_pt": {
+    "connector": 0.85,
+    "border": 0.65,
+    "icon": 1.0
+  },
+  "drawio": {
+    "fillOpacity": 100,
+    "visible_fills": {
+      "planner": "#FFFFFF",
+      "dag": "#FFFFFF",
+      "router": "#FFFFFF",
+      "cloud": "#FFFFFF",
+      "edge": "#FFFFFF"
+    },
+    "units_per_pt": 4.0,
+    "fontSize": {
+      "panel": 40.0,
+      "stage": 38.0,
+      "label": 34.0,
+      "small": 30.0
+    },
+    "strokeWidth": {
+      "connector": 3.4,
+      "border": 2.6,
+      "icon": 4.0
+    }
+  }
+}

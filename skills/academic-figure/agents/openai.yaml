@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Figure"
+  short_description: "Draw and style paper diagrams and quantitative plots"
+  default_prompt: "Use $academic-figure to draw or refine a paper figure, choosing type, colors and icons for the final width while respecting my references and edit scope."

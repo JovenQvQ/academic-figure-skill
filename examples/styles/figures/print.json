@@ -1,0 +1,72 @@
+{
+  "kind": "comparison",
+  "mode": "new",
+  "width_mm": 85,
+  "layout": "one comparison per row",
+  "palette": "preset",
+  "treatment": "standard",
+  "icon_candidates": [],
+  "preset": null,
+  "mono": true,
+  "theme": {
+    "family": "DejaVu Sans",
+    "paper": "#FFFFFF",
+    "ink": "#222222",
+    "secondary": "#424242",
+    "sizes_pt": {
+      "panel": 10,
+      "stage": 9.5,
+      "label": 8.5,
+      "small": 7.5
+    },
+    "roles": {
+      "sum": {
+        "color": "#181818",
+        "fill": "#FFFFFF",
+        "marker": "o",
+        "line": "-"
+      },
+      "sample": {
+        "color": "#505050",
+        "fill": "#F0F0F0",
+        "marker": "s",
+        "line": "--"
+      }
+    }
+  },
+  "active_roles": [
+    "sum",
+    "sample"
+  ],
+  "contrast": {
+    "ink on paper": 15.91,
+    "secondary on paper": 10.05,
+    "sum mark on paper": 17.756,
+    "sample mark on paper": 8.063
+  },
+  "notes": [],
+  "warnings": [],
+  "rc": {
+    "font.family": "DejaVu Sans",
+    "font.size": 8.5,
+    "axes.labelsize": 8.5,
+    "axes.titlesize": 9.5,
+    "xtick.labelsize": 7.5,
+    "ytick.labelsize": 7.5,
+    "legend.fontsize": 7.5,
+    "axes.linewidth": 0.65,
+    "lines.linewidth": 1.35,
+    "lines.markersize": 3.7,
+    "text.color": "#222222",
+    "axes.labelcolor": "#222222",
+    "axes.edgecolor": "#424242",
+    "xtick.color": "#222222",
+    "ytick.color": "#222222",
+    "figure.facecolor": "#FFFFFF",
+    "axes.facecolor": "#FFFFFF",
+    "pdf.fonttype": 42,
+    "svg.fonttype": "none",
+    "savefig.bbox": null,
+    "lines.markeredgewidth": 0.85
+  }
+}

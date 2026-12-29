@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio">
+  <diagram id="method" name="Candidate retrieval">
+    <mxGraphModel page="0" grid="0" math="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="query" parent="1" vertex="1" value="Query" style="rounded=1;arcSize=16;fillColor=#EAF3F8;strokeColor=#365969;strokeWidth=1.65;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=25;fontFamily=Helvetica;fontStyle=0;fontColor=#193344;">
+          <mxGeometry as="geometry" x="24" y="25" width="145" height="58" />
+        </mxCell>
+        <mxCell id="index" parent="1" vertex="1" value="Index" style="rounded=1;arcSize=16;fillColor=#EAF3F8;strokeColor=#365969;strokeWidth=1.65;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=25;fontFamily=Helvetica;fontStyle=0;fontColor=#193344;">
+          <mxGeometry as="geometry" x="24" y="123" width="145" height="58" />
+        </mxCell>
+        <mxCell id="retrieve" parent="1" vertex="1" value="Retrieve" style="rounded=1;arcSize=16;fillColor=#EAF3F8;strokeColor=#365969;strokeWidth=1.65;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=25;fontFamily=Helvetica;fontStyle=0;fontColor=#193344;">
+          <mxGeometry as="geometry" x="246" y="38" width="162" height="130" />
+        </mxCell>
+        <mxCell id="rank" parent="1" vertex="1" value="Rerank" style="rounded=1;arcSize=16;fillColor=#DCF4EE;strokeColor=#006C62;strokeWidth=2.4;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=25;fontFamily=Helvetica;fontStyle=1;fontColor=#006C62;">
+          <mxGeometry as="geometry" x="536" y="60" width="196" height="86" />
+        </mxCell>
+        <mxCell id="output" parent="1" vertex="1" value="Top 5" style="rounded=1;arcSize=16;fillColor=#EAF3F8;strokeColor=#365969;strokeWidth=1.65;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=25;fontFamily=Helvetica;fontStyle=0;fontColor=#193344;">
+          <mxGeometry as="geometry" x="808" y="74" width="116" height="58" />
+        </mxCell>
+        <mxCell id="query_input" parent="1" edge="1" source="query" target="retrieve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#365969;strokeWidth=2.4;endArrow=block;endFill=1;endSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.12307692307692308;fontFamily=Helvetica;fontColor=#193344;fontSize=22;labelBackgroundColor=#FFFFFF;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="index_input" parent="1" edge="1" source="index" target="retrieve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#365969;strokeWidth=2.4;endArrow=block;endFill=1;endSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.8769230769230769;fontFamily=Helvetica;fontColor=#193344;fontSize=22;labelBackgroundColor=#FFFFFF;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="candidates" parent="1" edge="1" source="retrieve" target="rank" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#365969;strokeWidth=2.4;endArrow=block;endFill=1;endSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Helvetica;fontColor=#193344;fontSize=22;labelBackgroundColor=#FFFFFF;" value="Top &lt;i&gt;k&lt;/i&gt;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-20" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="predictions" parent="1" edge="1" source="rank" target="output" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#365969;strokeWidth=2.4;endArrow=block;endFill=1;endSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Helvetica;fontColor=#193344;fontSize=22;labelBackgroundColor=#FFFFFF;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

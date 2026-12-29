@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic figure workflow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#19323a;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1140px,92%);margin:auto;padding:30px 0 40px}header{border-top:4px solid #163c40;padding-top:14px}
+nav, .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,.tag, .num{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+a{color:#046860;text-underline-offset:3px}a:hover{color:#a13d18}nav a{margin-left:15px}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.034em;font-weight:normal;line-height:1.15}
+h1{font-size:clamp(38px,5vw,57px);margin:22px 0 10px}
+h2{font-size:clamp(25px,3vw,32px);margin:0 0 8px}
+h3{font-size:23px;margin:0 0 10px}
+p{margin:0 0 10px}.intro{font-size:18px;max-width:87ch}
+fieldset{padding:0;margin:27px 0 0;border:0;min-width:0}legend{position:absolute;clip-path:inset(50%)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:24px}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{display:block;background:#e6ece8;text-align:center;padding:12px 4px;cursor:pointer;font-size:16px;font-weight:600;border-radius:4px}
+label:hover{background:#d7e7df}.num{padding-right:9px}
+#new:checked ~ .choices [for=new],#match:checked ~ .choices [for=match],#refine:checked ~ .choices [for=refine]{background:#11544f;color:white}
+#new:focus-visible ~ .choices [for=new],#match:focus-visible ~ .choices [for=match],#refine:focus-visible ~ .choices [for=refine]{outline:3px solid #d07e49;outline-offset:1px}
+.mode{display:none}
+#new:checked ~ #view-new,#match:checked ~ #view-match,#refine:checked ~ #view-refine{display:block}
+.purpose{max-width:90ch;min-height:49px}
+.tag{color:#964021}.bar{font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin:19px 0 15px}
+article{background:#fff;border:1px solid #d8dfdb;border-radius:6px;padding:18px 22px;display:flex;flex-direction:column;min-width:0}
+figure{margin:0 0 14px;display:flex;align-items:center;justify-content:center;height:210px}
+img{width:100%;height:100%;object-fit:contain}
+.inspection{font-size:14px;border-top:1px solid #dae3de;margin-top:auto;padding-top:12px;color:#42585a}
+.inspection strong{color:#155e55}
+article p{font-size:15px;min-height:68px}
+.prompt{padding:15px 18px;background:#e6efec;border-left:3px solid #196252;font-size:15px}
+.prompt strong{margin-right:12px}
+footer{margin-top:28px;color:#41585c;display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:14px;border-top:1px solid #ccd6d1;padding-top:20px}
+footer h3{font-size:21px;color:#19323a}
+.small{font-size:13px;color:#516568}
+@media(max-width:810px){.grid,footer{grid-template-columns:1fr}.num{display:none}label{font-size:14px}article{padding:16px}article p{min-height:0}article:first-child figure{height:auto;min-height:86px}article:first-child img{height:auto}.purpose{min-height:0}nav a{margin:0 12px 0 0}}
+@media print{.mode{display:block;break-before:page}.mode:first-of-type{break-before:auto}nav,.choices,.bar a{display:none}article{break-inside:avoid}figure{height:140px}main{padding:0;width:100%}footer{display:block}}
+</style></head><body><main>
+<header><nav><span>Research methods &nbsp; / &nbsp; Academic figure</span><span><a href="../examples/styles/index.html">Style guide</a><a href="../examples/retrieval/index.html">Measured examples</a><a href="../skills/academic-figure/SKILL.md">Skill instructions</a><a href="skill-survey.html">Skill survey</a></span></nav>
+<h1>Two figure types, three ways to start</h1>
+<p class="intro">Use draw.io to explain how a method works and Matplotlib to show what the experiments measured. Select a mode to compare the same retrieval example across revisions.</p>
+<p class="small">All data in this demonstration are synthetic. Each preview includes a link to the editable source.</p></header>
+<fieldset><legend>Select a starting point</legend><input type="radio" name="mode" id="new" aria-label="From scratch" aria-controls="view-new" checked><input type="radio" name="mode" id="match" aria-label="Match a reference" aria-controls="view-match" ><input type="radio" name="mode" id="refine" aria-label="Minor refinement" aria-controls="view-refine" ><div class="choices"><label for="new"><span class="num">01</span>From scratch</label><label for="match"><span class="num">02</span>Match a reference</label><label for="refine"><span class="num">03</span>Minor refinement</label></div><section class="mode" id="view-new"><h2>Decide what the figure needs to explain.</h2><p class="purpose">Start with the method and the measurements. Define the main relationship or comparison before choosing a layout.</p><div class="grid"><article><div class="bar"><span class="tag">Method · draw.io</span><a download="new.drawio" href="workflow-assets/new.drawio">Diagram source ↓</a></div>
+        <figure><img alt="Query and index feed retrieval, then top k candidates go to reranking and the top five are returned." src="workflow-assets/new.png"></figure>
+        <h3>How does a query become five results?</h3><p>The query and index both feed retrieval. The reranker receives the top <i>k</i> candidates and returns five results. Emphasize the stage the reader should notice.</p><div class="inspection"><strong>Check &nbsp;</strong>Trace every path against the method. Move a block in a copy and check the arrow endpoints.</div></article><article><div class="bar"><span class="tag">Results · Matplotlib</span><a download="plot_new.py" href="workflow-assets/plot_new.py">Plot script ↓</a></div>
+        <figure><img alt="Synthetic recall rises from 43 to 63 percent for A and from 48 to 76 percent for B as shortlist size grows from 5 to 80." src="workflow-assets/plot_new.png"></figure>
+        <h3>How does recall vary with shortlist size?</h3><p>The candidate count doubles at each step, so the x-axis uses a base-2 log scale. The markers distinguish the two series even in grayscale.</p><div class="inspection"><strong>Check &nbsp;</strong>Check the plotted points, units and scale against the input table. Explain any intervals and sample counts.</div></article></div><div class="prompt"><strong>Example request</strong>Use $academic-figure to draw the retrieval pipeline from the method section and plot Recall@5 against shortlist size from results.csv.</div></section><section class="mode" id="view-match"><h2>Borrow the visual style. Keep the evidence intact.</h2><p class="purpose">Here the example style calls for square corners, violet outlines and burnt orange emphasis. For a real paper, inspect the supplied reference at the intended print width.</p><div class="grid"><article><div class="bar"><span class="tag">Method · draw.io</span><a download="match.drawio" href="workflow-assets/match.drawio">Diagram source ↓</a></div>
+        <figure><img alt="Query and index feed retrieval, then top k candidates go to reranking and the top five are returned." src="workflow-assets/match.png"></figure>
+        <h3>Transfer the visual hierarchy</h3><p>The warm accent still identifies the reranker. The shapes and colors change while all modules, their labels and the four directed connections remain the same.</p><div class="inspection"><strong>Check &nbsp;</strong>Compare spacing and color by role with the reference. Check the diagram against the method independently.</div></article><article><div class="bar"><span class="tag">Results · Matplotlib</span><a download="plot_match.py" href="workflow-assets/plot_match.py">Plot script ↓</a></div>
+        <figure><img alt="Synthetic recall rises from 43 to 63 percent for A and from 48 to 76 percent for B as shortlist size grows from 5 to 80." src="workflow-assets/plot_match.png"></figure>
+        <h3>Transfer the plot styling</h3><p>Squares, diamonds and a dotted baseline replace the earlier markers and dash pattern. The series identities, ten values, scales and limits are unchanged.</p><div class="inspection"><strong>Check &nbsp;</strong>Compare both figures at equal width. Choose limits and normalization from the experiment even if the reference differs.</div></article></div><div class="prompt"><strong>Example request</strong>Use $academic-figure to match the styling of the attached figure. Keep my pipeline, data, axis scales and series identities unchanged.</div></section><section class="mode" id="view-refine"><h2>Define the smallest acceptable change.</h2><p class="purpose">Start with the latest editable source. Save a baseline render, change only the requested elements, and compare before and after at the same scale.</p><div class="grid"><article><div class="bar"><span class="tag">Method · draw.io</span><a download="refine.drawio" href="workflow-assets/refine.drawio">Diagram source ↓</a></div>
+        <figure><img alt="Query and index feed retrieval, then top k candidates go to reranking and the top five are returned." src="workflow-assets/refine.png"></figure>
+        <h3>Rename a single module</h3><p>“Rerank” becomes “Rerank pairs.” The revised label fits the original box. The diagram keeps its existing geometry, styling and connections.</p><div class="inspection"><strong>Check &nbsp;</strong>The XML comparison found one changed cell. In the PDF render, only the label area changed.</div></article><article><div class="bar"><span class="tag">Results · Matplotlib</span><a download="plot_refine.py" href="workflow-assets/plot_refine.py">Plot script ↓</a></div>
+        <figure><img alt="Synthetic recall rises from 43 to 63 percent for A and from 48 to 76 percent for B as shortlist size grows from 5 to 80." src="workflow-assets/plot_refine.png"></figure>
+        <h3>Clarify one axis label</h3><p>“Candidates (k)” becomes “Shortlist size (k).” The numerical pipeline, ticks, limits and legend stay fixed.</p><div class="inspection"><strong>Check &nbsp;</strong>The two renders differ only around the x-axis label. All ten data points and both axis scales match.</div></article></div><div class="prompt"><strong>Example request</strong>Use $academic-figure to rename the reranker and clarify the x-axis label only. Preserve the layout, styling, data and scales.</div></section></fieldset>
+<footer><div><h3>When a figure mixes both types</h3><p>Plan the panel widths together. Keep the diagram editable and generate all measured marks from code. Assemble the vector panels in the manuscript, then compare type size, color meaning and line weight at final width.</p></div>
+<div><h3>Before delivery</h3><p>Check the figure against the caption. Inspect the exported PDF at its placed size. Keep the source, input data location, rerun command and a preview together. If the source is missing, explain what can be reconstructed.</p></div></footer>
+<p class="small">Open the diagram in draw.io. Run a downloaded script with Python 3 and Matplotlib 3.6 or later to write a PDF and PNG beside it. &nbsp; <a href="../skills/academic-figure/references/drawio.md">Diagram steps</a> · <a href="../skills/academic-figure/references/matplotlib.md">Plot steps</a></p></main></body></html>
