@@ -21,6 +21,8 @@
 
 For an unfamiliar case, follow the scientific encoding. A cyclic variable such as phase needs a cyclic map. A categorical matrix needs a discrete key. Avoid forcing either through a magnitude scale. Use [Matplotlib's colormap guidance](https://matplotlib.org/stable/users/explain/colors/colormaps.html).
 
+For a new diagram, choose the [spatial arrangement](layouts.md) independently of the palette. For example, a graph changing across time benefits from aligned snapshots, while a graph assigning roles benefits from a mapping between the two representations. Both use `graph`. Supply the appropriate `--structure` when either distinction matters.
+
 ## Type and spacing at final width
 
 **Draft settings** use 178 mm for a framework and 85 mm for a plot when placement is unknown. Below 120 mm try stacking first. Reflow a dense wide figure too. Count the space needed for the longest real labels, arrows, keys and gaps before settling on a layout. If crowded, shorten prose, split stages or move a detail to the caption. Never shrink an entire two-column drawing to make a one-column version without checking type.

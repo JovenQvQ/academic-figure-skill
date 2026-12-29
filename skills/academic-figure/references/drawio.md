@@ -6,6 +6,8 @@ Map each important relationship to a source, target, payload and condition. Trac
 
 Choose structure to explain the contribution. A chain shows successive transformations. Parallel lanes support comparisons or fusion. A shared backbone can branch into task-specific heads. Show repetition with a count when justified. Use a small inset for the proposed operation when it cannot be understood at overview scale. Keep explanatory prose in the caption.
 
+For methods with multiple phases, parallel decisions or repeated state, use the [layout guide](layouts.md) and [native draw.io pages](../assets/layouts.drawio). Allocate space with the actual labels first. Trace a complete example including every decision that changes its destination.
+
 For example, in two-stage search, coarse features select candidate IDs. Reranking also needs the original features. Show that dependency explicitly or label it inside the reranking step. Test that the drawing cannot be read as reconstructing original features from compressed ones.
 
 ## Author the source

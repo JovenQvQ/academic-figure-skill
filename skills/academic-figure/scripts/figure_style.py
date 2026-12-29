@@ -16,6 +16,19 @@ DIAGRAMS = {
     "exchange": ("aligned lanes", "stack lanes", ["agent", "message", "packet"]),
     "graph": ("network and relation key", "focus subgraph and key", []),
 }
+# A reading task alone cannot distinguish an evolving graph from a graph mapping.
+# The agent infers this optional second choice from the method's dependencies.
+# Each row gives the editable page ID, native width in mm, wide and compact layouts.
+STRUCTURES = {
+    "overview-detail": ("hybridflow", 178, "overview above one expanded operation",
+                        "stack the overview and detail, with local return paths"),
+    "offline-online": ("bandmas", 178, "online path above training, with decisions on the right",
+                       "stack training, frozen model and online decisions"),
+    "state-update": ("idea-graph", 178, "matched snapshots around parallel edits, decision below",
+                     "stack aligned snapshots with edit rows between them and feedback outside"),
+    "graph-mapping": ("s-dag", 85, "matched graphs side by side with the mapping between them",
+                      "stack aligned graphs and keep the mapping beside the first graph"),
+}
 PLOTS = {
     "comparison": ("aligned axes", "one comparison per row"),
     "magnitude": ("shared scale", "scale below panel"),
@@ -103,7 +116,8 @@ def preset_data(preset):
 
 
 def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
-            center=None, preset="auto", canvas=None, palette="auto", fill_opacity=None):
+            center=None, preset="auto", canvas=None, palette="auto", fill_opacity=None,
+            structure=None):
     """Return a JSON-compatible plan. A saved plan's theme is reusable by role ID."""
     if kind not in {**DIAGRAMS, **PLOTS} or mode not in ("new", "match", "refine"):
         raise ValueError("Unknown task or mode")
@@ -118,6 +132,8 @@ def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
     if not isinstance(style, dict) or (mode == "match" and not style):
         raise ValueError("Supply measured reference properties in --style for a match")
     diagram = kind in DIAGRAMS
+    if structure is not None and (not diagram or mode != "new" or structure not in STRUCTURES):
+        raise ValueError("Choose a known --structure only for a new method diagram")
     heatmap = kind in ("magnitude", "deviation")
     if kind == "deviation":
         if type(center) not in (int, float) or not math.isfinite(center):
@@ -180,8 +196,14 @@ def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
         treatment = previous.get("treatment", treatment)
         palette = previous.get("palette", palette)
     if many:
-        layout = "labeled groups" if diagram else "directly labeled small multiples with shared axes"
+        if structure is None:
+            layout = "labeled groups" if diagram else "directly labeled small multiples with shared axes"
         notes.append("Use direct labels for every role. Use position to separate groups.")
+    if structure:
+        page_id, template_mm, wide_layout, compact_layout = STRUCTURES[structure]
+        layout = compact_layout if compact else wide_layout
+        if width != template_mm:
+            notes.append(f"Reflow the {template_mm} mm template at {width:g} mm. Check placed type sizes.")
     if mono:
         theme.update(ink="#222222", secondary="#424242", paper="#FFFFFF")
     for index, name in enumerate(names):
@@ -276,6 +298,10 @@ def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
                 notes=notes, warnings=warnings)
     sizes = theme["sizes_pt"]
     if diagram:
+        if structure:
+            plan["structure"] = structure
+            plan["template"] = {"file": "assets/layouts.drawio", "page_id": page_id,
+                                "width_mm": template_mm}
         plan["stroke_pt"] = {"connector": .85, "border": .65, "icon": 1.0}
         plan["drawio"] = {"fillOpacity": fill_opacity, "visible_fills": visible_fills}
         if canvas is not None:
@@ -309,6 +335,7 @@ def main():
     parser.add_argument("kind", choices=[*DIAGRAMS, *PLOTS])
     parser.add_argument("--mode", choices=["new", "match", "refine"], default="new")
     parser.add_argument("--width-mm", type=float, help="Placed width, defaults to 178 for diagrams and 85 for plots")
+    parser.add_argument("--structure", choices=STRUCTURES, help="Dependency pattern for a new diagram")
     parser.add_argument("--canvas", type=float, help="Cropped diagram width in editor units")
     parser.add_argument("--fill-opacity", type=int, help="Module fill percentage (25 means 75%% transparent)")
     parser.add_argument("--keys", nargs="+", default=[], help="Stable IDs for categorical roles")

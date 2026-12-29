@@ -2,11 +2,24 @@
 
 A Codex skill for drawing and revising figures for research papers. It uses **draw.io** for editable method diagrams and **Matplotlib** for data-driven plots. Start from a method description, match a visual reference, or make a narrow edit to an existing figure.
 
-![HybridFlow routes a ready subtask either to a cloud model or to an edge model according to its utility and current resource use.](examples/styles/figures/wide.png)
+![Three roles read a frozen idea graph. Two edits merge into an updated graph. The decision after re-encoding either produces a proposal or starts another round.](examples/layouts/figures/idea-graph.png)
 
-[Editable draw.io book](examples/styles/figures/HybridFlow.drawio) · [178 mm PDF](examples/styles/figures/wide.pdf) · [85 mm PDF](examples/styles/figures/column.pdf) · [Download the project](https://github.com/Jiangwen-Dong/academic-figure-skill/archive/refs/heads/main.zip)
+[Preview all four](examples/layouts/README.md) · [Editable draw.io book](skills/academic-figure/assets/layouts.drawio) · [Four-page PDF](examples/layouts/figures/layouts.pdf) · [Download the project](https://github.com/Jiangwen-Dong/academic-figure-skill/archive/refs/heads/main.zip)
 
-The example simplifies the routing decision in [HybridFlow](https://arxiv.org/abs/2512.22137). The one-column version stacks the two stages to preserve label size. Both layouts use **75% transparency on the colored module fills** and fully opaque lines, icons and text.
+In this example from [Evolving Idea Graphs](https://arxiv.org/pdf/2605.04922v2), the five nodes stay in place across the two snapshots. The dashed links show exactly what changed. The bottom path shows when another round begins.
+
+## Choose a layout
+
+The [layout gallery](examples/layouts/README.md) shows four ways to organize a method. These are original schematics based on the linked papers. Task numbers, packet sets, graph states and subject assignments are illustrative. The colored module fills use **75% transparency** with fully opaque lines, icons and text.
+
+| Method and width | What the reader can trace | Editable source and preview |
+| --- | --- | --- |
+| [HybridFlow](https://arxiv.org/pdf/2512.22137) · 178 mm | Follow the task scheduler, then expand one execution to see how the budget changes the routing decision. | [draw.io](examples/layouts/figures/hybridflow.drawio) · [PDF](examples/layouts/figures/hybridflow.pdf) |
+| [BANDMAS](https://arxiv.org/pdf/2608.00458) · 178 mm | Follow offline replay into a frozen predictor, then trace the four live admission checks. | [draw.io](examples/layouts/figures/bandmas.drawio) · [PDF](examples/layouts/figures/bandmas.pdf) |
+| [Evolving Idea Graphs](https://arxiv.org/pdf/2605.04922v2) · 178 mm | Compare two graph states across parallel edits, a merge and a commit decision. | [draw.io](examples/layouts/figures/idea-graph.drawio) · [PDF](examples/layouts/figures/idea-graph.pdf) |
+| [S-DAG](https://arxiv.org/pdf/2511.06727) · 85 mm | Track subject identities from a connectivity grid to a directed graph and a matching team of experts. | [draw.io](examples/layouts/figures/s-dag.drawio) · [PDF](examples/layouts/figures/s-dag.pdf) |
+
+See the [layout guide](skills/academic-figure/references/layouts.md) for choosing a structure and adapting it to the available width. For a simpler routing example with six palettes, open the [style book](examples/styles/figures/HybridFlow.drawio) or compare the [wide](examples/styles/figures/wide.pdf) and [single-column](examples/styles/figures/column.pdf) PDFs.
 
 ## Install the skill
 
@@ -18,7 +31,7 @@ mkdir -p .agents/skills
 cp -R academic-figure-skill/skills/academic-figure .agents/skills/
 ```
 
-The installed folder contains the instructions, color palettes, native icons and Python helpers. The examples and guides can stay in the clone.
+The installed folder contains the instructions, four editable layouts, color palettes, native icons and Python helpers. The galleries and build scripts can stay in the clone.
 
 ## Try it
 
@@ -42,6 +55,7 @@ Open the HTML files locally after downloading the project. They work without a b
 
 | File | What to try |
 | --- | --- |
+| [Layout gallery](examples/layouts/index.html) | Switch among four structures, trace an example in grayscale and download individual draw.io pages. |
 | [Style guide](examples/styles/index.html) | Switch among six palettes and two widths, preview grayscale, copy hex values and download a single draw.io page. |
 | [Workflow](docs/workflow.html) | Compare a new design, a reference match and a small revision. Download the editable diagram and plot code for each. |
 | [Retrieval experiment](examples/retrieval/index.html) | Inspect a worked query and compare the two methods across 1,797 queries. |
@@ -53,21 +67,21 @@ Open the HTML files locally after downloading the project. They work without a b
 
 [Editable icons](skills/academic-figure/assets/symbols.drawio) · [64 color swatches](skills/academic-figure/assets/colors.drawio) · [Color definitions](skills/academic-figure/assets/palettes.json) · [Style protocol](skills/academic-figure/references/style.md)
 
-The diagram book contains twelve styled layouts, two pages with open slots for replacement icons, and two reference sheets. Arrows attach to the modules, so changing an icon leaves the connections in place. For your own artwork, start with the [wide](examples/styles/figures/blank-wide.drawio) or [single-column](examples/styles/figures/blank-column.drawio) template.
+The [style book](examples/styles/figures/HybridFlow.drawio) contains twelve styled layouts, two pages with open slots for replacement icons, and two reference sheets. Arrows attach to the modules, so changing an icon leaves the connections in place. For your own artwork, start with the [wide](examples/styles/figures/blank-wide.drawio) or [single-column](examples/styles/figures/blank-column.drawio) template.
 
 ## Use the tools directly
 
 The selector and source checkers use the Python 3.9+ standard library. Run from this repository's root.
 
 ```sh
-python3 skills/academic-figure/scripts/figure_style.py routing \
+python3 skills/academic-figure/scripts/figure_style.py routing --structure overview-detail \
   --keys planner dag router cloud edge --width-mm 178 \
   --palette garden --fill-opacity 25 --strict
 python3 skills/academic-figure/scripts/check_drawio.py \
-  examples/styles/figures/HybridFlow.drawio --strict
+  skills/academic-figure/assets/layouts.drawio --strict
 ```
 
-The first command prints a style plan. A fill opacity of 25 means the surface is 75% transparent. The second checks native XML and attached endpoints. Inspect the rendered page to confirm visual quality.
+The first command prints a style plan with the suggested layout, draw.io file and page ID. A fill opacity of 25 means the surface is 75% transparent. The second checks native XML and attached endpoints. Inspect the rendered page to confirm visual quality.
 
 ## Reproduce and verify
 
@@ -75,9 +89,11 @@ The full examples were tested with Python 3.12 and [these packages](requirements
 
 ```sh
 python3 -m pip install -r requirements.txt
+python3 examples/layouts/test_layouts.py
 python3 examples/styles/test_style.py
 python3 examples/retrieval/test_checks.py
 python3 examples/retrieval/verify.py
+python3 examples/layouts/build.py build/layouts
 python3 examples/styles/build.py build/styles
 ```
 

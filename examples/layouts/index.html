@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academic figures · Four method layouts</title>
+<style>
+:root{color-scheme:light;--ink:#192d40;--muted:#41596c;--line:#cdd9dc;--green:#075e57;--mint:#e4f4ed}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1100px,92%);margin:24px auto 50px;border-top:4px solid var(--ink)}
+nav,header,.bar,.links,.title,footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px 18px}
+nav,.bar,.links,footer{font-size:14px}
+nav{margin:14px 0 27px}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{color:#913c0a}
+:focus-visible{outline:3px solid #c26523;outline-offset:3px}
+h1,h2,h3{margin:0;font:normal 1em/1.13 Georgia,serif;letter-spacing:-.026em}
+h1{font-size:clamp(36px,4.3vw,54px)}
+h2{font-size:clamp(26px,3vw,32px)}
+h3{font-size:24px}
+p{margin:7px 0 0}
+.lead{color:var(--muted);font-size:17px}
+.kicker,.num{color:var(--green);letter-spacing:.07em;text-transform:uppercase;font:600 12px/1.4 ui-monospace,monospace}
+.links{justify-content:flex-start;gap:9px 17px}
+.primary{display:inline-block;padding:9px 14px;border:1px solid var(--green);border-radius:5px;background:var(--green);color:white;font-weight:600;text-decoration:none}
+.primary:hover{color:white;background:#14463f}
+.layouts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:23px 0 19px}
+.layouts a{min-width:0;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #c1d1d3;border-radius:6px;background:white;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.3;font-weight:600}
+.layouts a:hover{border-color:var(--green)}
+.layouts a[aria-current]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:var(--mint)}
+.layouts small{display:block;color:var(--muted);font-weight:400;margin-top:4px;font-size:13px}
+.layouts svg{width:54px;flex:none;stroke:var(--green);stroke-width:1.65;fill:white;stroke-linecap:round;stroke-linejoin:round}
+.bar{margin:0 0 12px}
+input{accent-color:var(--green);margin:0;width:16px;height:16px}
+label{display:flex;align-items:center;gap:6px;cursor:pointer}
+article{border-top:1px solid var(--line);padding-top:15px;margin:0 0 23px}
+.title{justify-content:flex-start;gap:8px 14px}
+.sheet{margin-top:15px;display:grid;gap:18px}
+.paper{padding:1.7%;overflow:auto;background:white;border:1px solid var(--line)}
+img{display:block;width:100%;height:auto}
+.column .paper{padding:3%}
+.column{grid-template-columns: minmax(0, .94fr) minmax(0,1fr);gap:5%;align-items:center}
+main:has(#gray:checked) .paper img{filter:grayscale(1)}
+main:has(#zoom:checked) .paper img{min-width:max(145%,850px)}
+main:has(#zoom:checked) .column .paper img{min-width:max(135%,440px)}
+.reading{display:grid;gap:4%;grid-template-columns:1fr 1fr}
+.column .reading{display:block}
+.column .reading div+div{margin-top:28px}
+.reading p,footer p{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:29px;padding-top:18px}
+footer p{margin:0;max-width:70ch}
+details{margin-top:15px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:var(--green)}
+pre{overflow:auto;background:white;border:1px solid var(--line);padding:13px}
+@media(max-width:1000px){.layouts{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){
+ main{margin-top:12px}nav{margin:10px 0 17px}.lead{font-size:16px}
+ .column,.reading{grid-template-columns:100%;gap:19px}.column .paper{width:min(100%,480px);justify-self:center}
+ .column .reading div+div{margin-top:19px}.layouts{gap:7px}.layouts a{padding:10px;gap:8px;font-size:14px}
+ .layouts small{font-size:12px}.layouts svg{width:41px}
+ .links{column-gap:13px}.bar{align-items:flex-start}.paper{padding:1%}
+}
+@media(max-width:520px){.layouts svg{display:none}.layouts a{letter-spacing:-.015em}.num{font-size:11px}}
+@media print{nav,.bar,footer,details,.layouts,main>header,article header .links{display:none}
+ main{margin:0;width:100%;border:0}article{border:none;break-after:page}article[hidden]{display:block}
+ .sheet{display:block}.paper{padding:0!important;border:0}.paper img{min-width:0!important;width:min(178mm,100%);margin:auto}
+ .column .paper img{width:85mm}.reading{margin-top:12pt;font-size:10pt}body{background:white}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Project"><span class="kicker">Academic figures &nbsp; / &nbsp; Method layouts</span>
+<div class="links"><a href="../../skills/academic-figure/references/layouts.md">Layout guide</a>
+<a href="../styles/index.html">Colors and icons</a><a href="../retrieval/index.html">Plots</a>
+<a href="../../docs/workflow.html">Workflow</a></div></nav>
+<header>
+<div><h1>Four ways to draw a method</h1>
+<p class="lead">Choose a structure, trace one example and edit the page in draw.io.</p></div>
+<div class="links"><a class="primary" href="../../skills/academic-figure/assets/layouts.drawio" download>All four in draw.io</a>
+<a href="figures/layouts.pdf">Four-page PDF</a></div>
+</header>
+<nav class="layouts" aria-label="Choose a diagram">
+<a href="#hybridflow">
+<svg viewBox="0 0 58 42" aria-hidden="true"><path d="M4 9H54M30 15V21M10 21H50V37H10Z" fill="none"/><rect x="1" y="4" width="12" height="10" rx="2"/><rect x="22" y="3" width="16" height="12" rx="2" fill="#b7e9d7"/><rect x="46" y="4" width="11" height="10" rx="2"/><path d="M16 29H44M30 24L36 29L30 34L24 29Z"/></svg>
+<span>Overview and detail<small>01 &nbsp; HybridFlow</small></span></a>
+<a href="#bandmas">
+<svg viewBox="0 0 58 42" aria-hidden="true"><path d="M12 9H47V34M26 32V14" fill="none"/><rect x="1" y="4" width="12" height="10" rx="2"/><rect x="20" y="4" width="12" height="10" rx="2" fill="#b7e9d7"/><rect x="4" y="25" width="28" height="12" rx="2"/><rect x="40" y="4" width="15" height="8" rx="2"/><rect x="40" y="17" width="15" height="8" rx="2"/><rect x="40" y="30" width="15" height="8" rx="2"/></svg>
+<span>Offline and online<small>02 &nbsp; BANDMAS</small></span></a>
+<a href="#idea-graph">
+<svg viewBox="0 0 58 42" aria-hidden="true"><path d="M6 22L27 6L51 22H6L27 36" fill="none"/><circle cx="6" cy="22" r="5" fill="#b7e9d7"/><circle cx="51" cy="22" r="5" fill="#b7e9d7"/><rect x="20" y="2" width="14" height="8" rx="2"/><rect x="20" y="18" width="14" height="8" rx="2"/><rect x="20" y="32" width="14" height="8" rx="2"/></svg>
+<span>Parallel updates<small>03 &nbsp; Evolving Idea Graphs</small></span></a>
+<a href="#s-dag">
+<svg viewBox="0 0 58 42" aria-hidden="true"><path d="M6 11L28 4L51 11L28 18ZM6 31L28 24L51 31L28 38Z" fill="none"/><circle cx="6" cy="11" r="3.5"/><circle cx="28" cy="4" r="3.5" fill="#b7e9d7"/><circle cx="28" cy="18" r="3.5"/><circle cx="51" cy="11" r="3.5"/><rect x="1" y="27" width="10" height="8" rx="2"/><rect x="23" y="20.5" width="10" height="7" rx="2" fill="#b7e9d7"/><rect x="23" y="34.5" width="10" height="7" rx="2"/><rect x="46" y="27" width="10" height="8" rx="2"/></svg>
+<span>Graph mapping<small>04 &nbsp; S-DAG</small></span></a>
+</nav>
+<div class="bar">
+<span>75% transparent fills &nbsp; · &nbsp; Georgia &nbsp; · &nbsp; Editable connectors</span>
+<div class="links"><label><input id="gray" type="checkbox">Grayscale</label>
+<label><input id="zoom" type="checkbox">Enlarge</label></div>
+</div>
+<article id="hybridflow" aria-labelledby="t0">
+<header>
+<div class="title"><span class="num">01 / 04</span><h2 id="t0">HybridFlow</h2><span class="num">178 mm</span></div>
+<div class="links"><a href="figures/hybridflow.drawio" download>Editable draw.io</a>
+<a href="figures/hybridflow.pdf">Paper PDF</a><a href="figures/hybridflow.png">Full PNG</a></div>
+</header>
+<div class="sheet">
+<div class="paper" tabindex="0" role="region" aria-label="HybridFlow diagram. Scroll horizontally when enlarged.">
+<img src="figures/hybridflow.png" alt="Tasks 2 and 3 enter the ready queue after task 1. The expanded executor compares predicted cloud utility with an adaptive threshold and updates resource use after the chosen model runs.">
+</div>
+<div class="reading">
+<div><h3>Which tasks are ready?</h3><p>After task 1 finishes, both 2 and 3 are ready. Panel b expands a single trip through “Route &amp; run”. Each execution updates the cost and elapsed time used in the next decision.</p></div>
+<div><h3>Two loops, two purposes</h3><p>The short loop returns newly ready tasks to the queue. The longer one carries updated resource use. The six-task graph illustrates the scheduling rule.</p>
+<p class="links"><a href="https://arxiv.org/pdf/2512.22137">Algorithm 1</a></p></div>
+</div>
+</div>
+</article>
+<article id="bandmas" aria-labelledby="t1">
+<header>
+<div class="title"><span class="num">02 / 04</span><h2 id="t1">BANDMAS</h2><span class="num">178 mm</span></div>
+<div class="links"><a href="figures/bandmas.drawio" download>Editable draw.io</a>
+<a href="figures/bandmas.pdf">Paper PDF</a><a href="figures/bandmas.png">Full PNG</a></div>
+</header>
+<div class="sheet">
+<div class="paper" tabindex="0" role="region" aria-label="BANDMAS diagram. Scroll horizontally when enlarged.">
+<img src="figures/bandmas.png" alt="Offline replays train a predictor for online packet ranking. Wire limit, deadline, context and net value checks lead to drop, defer or admit outcomes.">
+</div>
+<div class="reading">
+<div><h3>Where does training end?</h3><p>Read the top row for the live path. The two replay comparisons below estimate the contribution of packet <i>p</i>. The dashed arrow marks a one-time transfer to the frozen predictor.</p></div>
+<div><h3>Four checks, three outcomes</h3><p>Follow the vertical path for a packet that passes every check. Insufficient context defers a packet. The other failed checks drop it. The letters denote illustrative packets. The pricing equations are omitted.</p>
+<p class="links"><a href="https://arxiv.org/pdf/2608.00458">Section IV, equation 6 and Algorithm 1</a></p></div>
+</div>
+</div>
+</article>
+<article id="idea-graph" aria-labelledby="t2">
+<header>
+<div class="title"><span class="num">03 / 04</span><h2 id="t2">Evolving Idea Graphs</h2><span class="num">178 mm</span></div>
+<div class="links"><a href="figures/idea-graph.drawio" download>Editable draw.io</a>
+<a href="figures/idea-graph.pdf">Paper PDF</a><a href="figures/idea-graph.png">Full PNG</a></div>
+</header>
+<div class="sheet">
+<div class="paper" tabindex="0" role="region" aria-label="Evolving Idea Graphs diagram. Scroll horizontally when enlarged.">
+<img src="figures/idea-graph.png" alt="Three roles inspect a frozen graph. Two edits add directed links from 3 to 1 and 5 to 4. One role skips. The updated graph is re-encoded before the commit decision.">
+</div>
+<div class="reading">
+<div><h3>Which edits survive?</h3><p>Compare the five numbered nodes across the two snapshots. Two roles add links, shown with dashes in the updated graph. The novelty examiner skips, so its lane ends before the merge.</p></div>
+<div><h3>When can the system commit?</h3><p>Follow the lower row from right to left. From round three onward, the system can commit after it re-encodes the updated graph. Otherwise the next round starts from that state.</p>
+<p class="links"><a href="https://arxiv.org/pdf/2605.04922v2">Sections 3.2–3.3 and Appendix E.2</a></p></div>
+</div>
+</div>
+</article>
+<article id="s-dag" aria-labelledby="t3">
+<header>
+<div class="title"><span class="num">04 / 04</span><h2 id="t3">S-DAG</h2><span class="num">85 mm</span></div>
+<div class="links"><a href="figures/s-dag.drawio" download>Editable draw.io</a>
+<a href="figures/s-dag.pdf">Paper PDF</a><a href="figures/s-dag.png">Full PNG</a></div>
+</header>
+<div class="sheet column">
+<div class="paper" tabindex="0" role="region" aria-label="S-DAG diagram. Scroll horizontally when enlarged.">
+<img src="figures/s-dag.png" alt="A query and a five-subject connectivity grid feed the decoder. Node and edge predictions produce a four-node subject graph. Matched experts pass responses from A through B and C to D.">
+</div>
+<div class="reading">
+<div><h3>Which subjects remain?</h3><p>Each blue square represents a possible link between distinct subjects. Separate heads choose nodes and directed links. In this example, subjects A–D remain and E drops out.</p></div>
+<div><h3>How do responses travel?</h3><p>Compare the two diamonds. The expert team repeats the subject graph’s letters and positions, so the reader can track both routes from A to D in one column. The example omits model scores.</p>
+<p class="links"><a href="https://arxiv.org/pdf/2511.06727">Figure 2, Section 3.3 and Algorithm 1</a></p></div>
+</div>
+</div>
+</article>
+<footer>
+<p>These original schematics illustrate the methods with example inputs and graphs. The PDFs preserve the indicated page widths. The screen preview adapts to your window.</p>
+<div class="links"><a href="layouts.py">Diagram code</a><a href="test_layouts.py">Checks</a></div>
+</footer>
+<details><summary>Rebuild the figures</summary>
+<p>Use a fresh output folder. From the project root, install the <a href="../../requirements.txt">Python packages</a>. PDF and PNG export also need Georgia, draw.io Desktop and Poppler’s pdftoppm on the command line. Use <code>--source-only</code> to skip export.</p>
+<pre>python3 examples/layouts/test_layouts.py
+python3 examples/layouts/build.py build/layouts</pre>
+</details>
+</main>
+<script>
+const links = [...document.querySelectorAll('.layouts a')];
+const pages = [...document.querySelectorAll('article')];
+function selectPage() {
+  const target = links.find(link => link.hash === location.hash) || links[0];
+  for (const link of links) {
+    if (target === link) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  for (const page of pages) page.hidden = '#' + page.id !== target.hash;
+}
+for (const link of links) link.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  selectPage();
+});
+window.addEventListener('popstate', selectPage);
+window.addEventListener('hashchange', selectPage);
+selectPage();
+</script>
+</body>
+</html>
