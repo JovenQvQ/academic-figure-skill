@@ -4,7 +4,7 @@ A Codex skill for drawing and revising figures for research papers. It uses **dr
 
 ![Three roles read a frozen idea graph. Two edits merge into an updated graph. The decision after re-encoding either produces a proposal or starts another round.](examples/layouts/figures/idea-graph.png)
 
-[Preview all four](examples/layouts/README.md) · [Editable draw.io book](skills/academic-figure/assets/layouts.drawio) · [Four-page PDF](examples/layouts/figures/layouts.pdf) · [Download the project](https://github.com/Jiangwen-Dong/academic-figure-skill/archive/refs/heads/main.zip)
+[Preview all four](examples/layouts/README.md) · [Editable draw.io book](skills/academic-figure/assets/layouts.drawio) · [Four-page PDF](examples/layouts/figures/layouts.pdf) · [Download the project](https://github.com/JovenQvQ/academic-figure-skill/archive/refs/heads/main.zip)
 
 In this example from [Evolving Idea Graphs](https://arxiv.org/pdf/2605.04922v2), the five nodes stay in place across the two snapshots. The dashed links show exactly what changed. The bottom path shows when another round begins.
 
@@ -36,7 +36,7 @@ See the [layout guide](skills/academic-figure/references/layouts.md) for choosin
 Copy [`skills/academic-figure`](skills/academic-figure) into your project's `.agents/skills/` directory. For a fresh installation, run these commands from the project where you want to use the skill.
 
 ```sh
-git clone https://github.com/Jiangwen-Dong/academic-figure-skill.git
+git clone https://github.com/JovenQvQ/academic-figure-skill.git
 mkdir -p .agents/skills
 cp -R academic-figure-skill/skills/academic-figure .agents/skills/
 ```
