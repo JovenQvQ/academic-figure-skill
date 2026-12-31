@@ -112,6 +112,59 @@ def diagrams_and_marks(table):
           "--only-label", "method", "rank-title", "--strict")
 
 
+def check_study(table):
+    """Verify IDs, displayed ranks, and both views against independently checked counts."""
+    from study import QUERY_ID, method
+    from study_plot import K, _parity, _sweep
+    from experiment import SIZES
+
+    path = ROOT / "study"
+    check("check_drawio.py", path/"method.drawio", "--strict")
+    with TemporaryDirectory() as tmp:
+        built = Path(tmp)/"method.drawio"
+        method().write(built)
+        assert built.read_bytes() == (path/"method.drawio").read_bytes()
+    tree = ET.parse(path/"method.drawio")
+    labels = {c.get("id"): c.get("value") for c in tree.iter("mxCell")}
+    g,q,_ = inputs()
+    diff = g - q[QUERY_ID]
+    full = np.square(diff).sum(axis=1)
+    ranks = np.argsort(np.argsort(full, kind="stable")) + 1
+    blocks = diff.reshape(-1,4,2,4,2)
+    for key, delta in [("sum",blocks.sum((2,4))), ("sample",blocks[:,:,0,:,0])]:
+        candidates = np.argsort(np.square(delta).sum((1,2)), kind="stable")[:K]
+        expected = np.sort(ranks[candidates])[:5]
+        observed = [int(labels[f"result-{key}-{i}-rank"]) for i in range(5)]
+        np.testing.assert_array_equal(expected, observed)
+        assert labels[f"result-{key}-hits"] == f"{sum(expected<=5)}/5"
+    fig, (sweep, paired) = plt.subplots(1, 2)
+    try:
+        _sweep(sweep,table)
+        _parity(paired,table)
+        fig.canvas.draw()
+        assert sweep.get_xscale() == "log"
+        np.testing.assert_allclose(np.diff(sweep.xaxis.get_transform().transform(SIZES)),1)
+        for line,key in zip(sweep.lines[1:],("sum","sample"),strict=True):
+            np.testing.assert_allclose(line.get_xydata(), [
+                [k,float(table[key,k,"all"]["recall_pct"])] for k in SIZES])
+        points = paired.collections[-1].get_offsets()
+        np.testing.assert_allclose(points, [
+            [float(table[m,K,str(i)]["recall_pct"]) for m in ("sample","sum")] for i in range(10)])
+        assert (points[:,1] > points[:,0]).all()
+        assert paired.get_xlim() == paired.get_ylim() and paired.get_aspect() == 1
+        assert np.all((points>=paired.get_xlim()[0]) & (points<=paired.get_xlim()[1]))
+    finally:
+        plt.close(fig)
+    pdf = PdfReader(path/"figure.pdf")
+    page = pdf.pages[0]
+    assert len(pdf.pages) == 1 and not page.images
+    assert abs(float(page.mediabox.width)*25.4/72 - 178) < .01
+    text = page.extract_text()
+    for label in ("90.8%", "75.6%", "Equal recall", "3/5", "5/5", "Query ID 5"):
+        assert label in text, label
+    print("Verified study source, ten returned ranks, twelve sweep points and ten matched pairs.")
+
+
 def render_pdfs(refresh):
     renders = {}
     with TemporaryDirectory() as tmp:
@@ -144,7 +197,8 @@ def render_pdfs(refresh):
     if refresh:
         for mode, image in renders.items():
             image.save(ROOT/mode/"figure.png", dpi=(300,300))
-    print("All four PDFs have the intended dimensions and live text. Only two label regions changed.")
+    print("Verified dimensions and live text in the three editing examples and paired analysis.")
+    print("Only the two requested label regions changed between the matched and revised examples.")
 
 
 if __name__ == "__main__":
@@ -153,5 +207,7 @@ if __name__ == "__main__":
     opts = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run without -O to enable checks.")
-    diagrams_and_marks(recompute())
+    checked = recompute()
+    diagrams_and_marks(checked)
+    check_study(checked)
     render_pdfs(opts.previews)

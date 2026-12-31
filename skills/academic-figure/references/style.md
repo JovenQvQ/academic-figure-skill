@@ -5,9 +5,11 @@
 1. Preserve the scientific meaning and requested scope. For a **minor edit**, inherit the face, sizes, mapping, icons and untouched geometry from the baseline. Patch just the target. Flag unrelated problems separately.
 2. Honor the user's instructions and the verified venue rules for the intended output. If they conflict, explain the exact conflict and keep a compliant export separate when useful. For a **reference match**, measure only the requested properties at equal placed width. Use the editable source or embedded font data where possible. Disclose approximations for raster or outlined type. Keep existing semantic identities.
 3. For **new work**, look for the paper's prior figures, theme and draw.io preferences. Use a compatible project theme before a general preference. Otherwise select the draft defaults below. Record width, family, type sizes, entity mappings and any deviations once for the figure set.
-4. Infer a task per panel. The agent reads the method and measurements. The script turns that classification into repeatable settings. In mixed work, resolve the diagram first and pass its theme to each plot at that panel's own width.
+4. Infer a task per panel. The agent reads the method and measurements. The script turns that classification into repeatable settings. For mixed work, establish the typography and role colors in the panel that defines the shared identities. Reuse that theme at each panel's own width, even when the order of the methods changes.
 
 ## Select by reading task
+
+Start with the relationship a reader needs to recover. Use the [published examples](published.md) to compare ways of making that relationship visible. A paper can be a useful model for one choice while the current manuscript determines type and color. Keep a given identity consistent across a mixed figure. A method that changes from a blue pictogram to an orange curve needs a reason and a clear key.
 
 | Reader needs to… | Task | Primary encoding | Icon policy |
 | --- | --- | --- | --- |
@@ -43,7 +45,7 @@ For a new diagram, choose the [spatial arrangement](layouts.md) independently of
 
 ### Choose where color belongs
 
-Prefer **light areas and crisp outlines** in a new framework. Keep the page white. First decide what the reader should track. Use one of the following treatments for the entire diagram. An explicit reference or the paper's established colors take precedence.
+Prefer **light areas and crisp outlines** in a new framework. Keep the page white. Test a neutral version first. Assign an accent to a recurring object, changed relation or decision outcome only when you can name its meaning. Keep repeated checks neutral when the outcomes matter more. Reserve phase colors for the background and common operations for white interiors. Use an explicit reference or the paper's established colors first.
 
 | Task | Selector | Application |
 | --- | --- | --- |

@@ -16,6 +16,23 @@ Report what is averaged, relevant sample counts, and what any interval represent
 
 Example ambiguity: retrieving an exact neighbor and predicting its class are different tasks. Name the reference set for recall, confirm the numerator and denominator, and distinguish query count from the number of neighbor slots. A descriptive summary of a fixed test split does not establish a population effect.
 
+## Sweeps and paired comparisons
+
+Use the [published plot examples](published.md#comparing-measured-results) to choose an encoding. From the skill folder, save the sweep plan in a fresh working directory and reuse its theme for the paired comparison.
+
+```sh
+work=$(mktemp -d)
+python3 scripts/figure_style.py comparison --view sweep --keys sum sample --width-mm 96 --strict > "$work/sweep.json"
+python3 scripts/figure_style.py comparison --view parity --keys sample sum --width-mm 76 --style "$work/sweep.json" --strict
+```
+
+When combining panels, pass the first plan back as `style` in Python or via `--style` in the CLI to preserve series identity if key order changes. The plans specify presentation. The renderer must verify the underlying pairs and scales.
+
+- **Sweep.** Retain the actual x coordinates of the tested settings. If a multiplicative budget uses a log scale, state the base and label the settings. Mark a relevant measured point on every series. Check the coordinates read back from the drawn lines. Keep direct labels clear of neighboring lines.
+- **Parity.** Match observations by stable ID before plotting. Check that metric definitions, units, evaluation cases and denominators are comparable. The first key supplies x and the second supplies y. Use identical limits, ticks and transforms and call `ax.set_aspect(**plan["axes"])`. Draw the equality line over the common domain. A point above the line means a larger y value. Whether that is better depends on the metric.
+- **Dense or tied points.** Move labels with offsets and leaders while keeping measured points fixed. Explicitly annotate multiplicity for exact ties. If the comparison needs the precise order or magnitude of differences, use paired dots or a sorted difference plot.
+- **Claims.** State the unit represented by each point. An advantage for every subgroup mean can coexist with losses on individual cases. Compute paired counts before making any claim about individual cases. Report differences from full-precision estimates.
+
 ## Separate computation from presentation
 
 - **New plot.** Inspect the plotted table, then independently reproduce at least one value for each calculation and check boundaries or exceptions. Preserve stable identifiers for panels, series and observations. Keep ordering deliberate. When evidence is incomplete, leave a gap, offer a clearly labeled sketch or prepare code with explicit required fields.

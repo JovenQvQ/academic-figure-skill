@@ -57,7 +57,7 @@ pre{background:#fff;padding:15px;overflow:auto}
 .stats li{display:flex;align-items:baseline;gap:11px;border-bottom:1px solid var(--line);padding:6px 0 11px}
 .stats em{font:normal 30px/1.2 Georgia,serif;letter-spacing:-.04em;min-width:2em;color:var(--accent);font-variant-numeric:tabular-nums}
 footer p{max-width:108ch}
-@media(max-width:870px){.sheet{grid-template-columns:1fr;gap:10px}aside{border-top:1px solid var(--line)}button{font-size:14px;padding:10px 11px}.actions{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.actions button{height:100%}main{padding-top:15px}details img{max-width:470px}.tools{margin-top:17px}.lead{font-size:17px}.step{display:none}}
+@media(max-width:870px){.sheet{grid-template-columns:1fr;gap:10px}aside{border-top:1px solid var(--line)}button{font-size:14px;padding:10px 11px}.actions{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.actions button{height:100%}main{padding-top:15px}details img{max-width:470px}.tools{margin-top:17px}.lead{font-size:17px}.step{display:none}}
 @media print{.tools,nav,details,.links{display:none}body{background:white}.sheet{display:block}aside{display:none}main{width:100%;padding:0}section{break-before:page}footer{font-size:11px}h1{font-size:28px}h2{font-size:23px}.lead{font-size:15px}}
 </style>
 </head>
@@ -68,7 +68,8 @@ footer p{max-width:108ch}
 <p class="lead">Two methods compress a handwritten digit before searching 3,823 examples. With 40 candidates, block sums recovered <strong>90.8%</strong> of the exact nearest neighbors. Sampling one cell per block recovered <strong>75.6%</strong>.</p>
 <div class="tools">
 <div class="actions" role="group" aria-label="Figure version">
-<button type="button" data-mode="original" aria-pressed="true"><span class="step">01 &nbsp;</span>From scratch</button>
+<button type="button" data-mode="study" aria-pressed="true">Paper figure</button>
+<button type="button" data-mode="original" aria-pressed="false"><span class="step">01 &nbsp;</span>From scratch</button>
 <button type="button" data-mode="matched" aria-pressed="false"><span class="step">02 &nbsp;</span>Match a reference</button>
 <button type="button" data-mode="revised" aria-pressed="false"><span class="step">03 &nbsp;</span>Revise two labels</button>
 </div>
@@ -76,15 +77,26 @@ footer p{max-width:108ch}
 </div>
 <div class="sheet">
 <figure>
-<a class="paper" id="frame" href="original/figure.png" title="Open full-size PNG">
-<img id="main" src="original/figure.png" width="2103" height="1430" alt="A query digit is compressed by block sums or top-left sampling. Recall increases for larger shortlists, and block sums recover more neighbors on average in each digit group at k equals 40.">
+<a class="paper" id="frame" href="study/figure.png" title="Open full-size PNG">
+<img id="main" src="study/figure.png" width="2103" height="1475" alt="A query recovers five exact neighbors with block sums and three with top-left sampling. A sweep highlights 40 candidates. All ten digit groups lie above equal recall.">
 <span class="mark" id="rank"></span><span class="mark" id="axis"></span>
 </a>
-<div class="links"><a id="pdf" href="original/figure.pdf">Vector PDF</a><a id="source" href="original/method.drawio" download>Editable draw.io</a><a href="figures.py" download>Plot code</a><a id="values" href="original/marks.csv" download>Plotted values</a><a href="data/summary.csv" download>Counts and denominators</a></div>
-<figcaption><strong>Figure 1.</strong> <b>a</b> Each row is a separate search. For the sixth test query, colored results are among the exact five nearest gallery items. Gray results fall outside that set. <b>b</b> Mean recall across 1,797 queries. Each step doubles the shortlist size. <b>c</b> The dots compare descriptors within each digit group at <i>k</i> = 40. Horizontal lines connect the two estimates for the same digit.</figcaption>
+<div class="links"><a id="pdf" href="study/figure.pdf">Vector PDF</a><a id="source" href="study/method.drawio" download>Editable draw.io</a><a id="plots" href="study_plot.py" download>Plot code</a><a id="values" href="study.py" download>Assembly code</a><a href="data/summary.csv" download>Counts and denominators</a></div>
+<figcaption id="common-caption" hidden><strong>Figure 1.</strong> <b>a</b> Each row is a separate search. For the sixth test query, colored results are among the exact five nearest gallery items. Gray results fall outside that set. <b>b</b> Mean recall across 1,797 queries. Each step doubles the shortlist size. <b>c</b> The dots compare descriptors within each digit group at <i>k</i> = 40. Horizontal lines connect the two estimates for the same digit.</figcaption>
+<figcaption id="study-caption"><strong>Figure 1.</strong> <b>a</b> For query ID 5, the sixth test item, the numbers below the retrieved digits are ranks in a search of all 3,823 items using the original features. Ranks 1–5 count as hits. Gray digits are misses. <b>b</b> Mean recall@5 for 1,797 queries on a base-2 log scale for shortlist length. <b>c</b> Each point pairs the two recall values for one digit group at <i>k</i> = 40. All ten points lie above the equal-recall line.</figcaption>
 </figure>
 <aside aria-live="polite">
-<div id="original">
+<div id="study">
+<span class="meta">Method and results</span>
+<h3>One example, two comparisons</h3>
+<p>Follow the blue and orange branches from the input grid into the two curves. The highlighted shortlist size in <b>b</b> connects the worked query in <b>a</b> to the digit groups in <b>c</b>.</p>
+<p class="rule"><strong>What does the diagonal tell us?</strong></p>
+<p>Block sums had higher average recall in every digit group. Yet 163 individual queries had fewer hits. The <a href="#pairs">paired analysis</a> shows which outcomes the averages hide.</p>
+<details><summary>Why this design?</summary>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2022/papers/He_Masked_Autoencoders_Are_Scalable_Vision_Learners_CVPR_2022_paper.pdf#page=1">MAE, Fig. 1</a> shows how the input changes. <a href="https://proceedings.mlr.press/v97/tan19a/tan19a.pdf#page=1">EfficientNet, Fig. 1</a> labels the plotted paths directly. <a href="https://www.nature.com/articles/s41586-024-08328-6.pdf#page=5">TabPFN, Fig. 4b</a> compares matched observations against equality.</p>
+<p><a href="../../skills/academic-figure/references/published.md">Read the nine-paper guide</a></p></details>
+</div>
+<div id="original" hidden>
 <span class="meta">From scratch</span>
 <h3>Start with the search process</h3>
 <blockquote>“Explain how we shortlist and rerank the digits. Show how recall changes with the candidate count and the digit.”</blockquote>
@@ -111,7 +123,7 @@ footer p{max-width:108ch}
 <p class="rule"><strong>What changed</strong></p>
 <ul><li>One XML label field changed. The other 779 cells stayed identical.</li><li>The x-axis label changed. All 32 plotted coordinates stayed identical.</li><li>At 300 dpi, zero pixels changed outside the two label regions.</li></ul>
 </div>
-<p class="rule small" id="status">Showing the original figure at 178 × 121 mm in the PDF.</p>
+<p class="rule small" id="status">Showing the combined paper figure at 178 × 125 mm in the PDF.</p>
 </aside>
 </div>
 <section id="pairs">
@@ -142,9 +154,10 @@ footer p{max-width:108ch}
 python experiment.py
 python figures.py
 python paired.py
+python study.py fresh-study
 python verify.py --previews
 python test_checks.py</pre>
-<p>The plots use the supplied vector diagram exports. To rebuild the native diagram sources in a new folder, run <code>python diagram.py fresh</code>. To edit by hand, work on a copy of the existing .drawio file. Use draw.io Desktop to re-export each updated method panel with the same crop and four-unit border before running figures.py again. For example, run <code>drawio -x -f pdf --crop -b 4 -o revised/method.pdf revised/method.drawio</code> from the retrieval folder.</p>
+<p>The paper figure uses <a href="study.py">study.py</a>, <a href="study_plot.py">study_plot.py</a>, Arial and the draw.io Desktop command. Give it a fresh destination. It exports the editable method panel with a zero-unit border and combines it with the plots. The three original editing exercises use the supplied vector diagram exports. Rebuild their sources with <code>python diagram.py fresh</code>. For those exercises, keep the original four-unit border when exporting edits. For example, run <code>drawio -x -f pdf --crop -b 4 -o revised/method.pdf revised/method.drawio</code> before running figures.py again.</p>
 <p>The independent check computes the rank of each exact neighbor from direct feature differences. It verifies all 21,564 query outcomes, the plotted values, paired counts, native connector structure, PDF dimensions and the two changed regions. The checks target these supplied examples. Intentional changes to the experiment need new expectations.</p>
 <p><a href="experiment.py" download>Experiment</a> · <a href="diagram.py" download>Diagram generator</a> · <a href="verify.py" download>Verification</a> · <a href="../../requirements.txt" download>Dependencies</a></p>
 </details>
@@ -153,29 +166,38 @@ python test_checks.py</pre>
 </main>
 <script>
 const get = id => document.getElementById(id);
-const modes = ["original", "matched", "revised"];
-const titles = ["original", "reference-matched", "revised"];
-let mode = 0, previous = false;
+const modes = ["original", "matched", "revised", "study"];
+const titles = ["original", "reference-matched", "revised", "combined paper"];
+const paperAlt = get("main").alt;
+let mode = 3, previous = false;
 function show() {
   const view = mode - Number(previous);
   const dir = modes[view];
+  const paper = dir === "study";
   for(const button of document.querySelectorAll("[data-mode]")) {
     button.setAttribute("aria-pressed",String(button.dataset.mode === modes[mode]));
     get(button.dataset.mode).hidden = button.dataset.mode !== modes[mode];
   }
-  get("compare").hidden = mode === 0;
+  get("compare").hidden = mode === 0 || mode === 3;
   get("compare").textContent = previous ? "Return to current version" : "Show previous version";
   get("compare").setAttribute("aria-pressed",String(previous));
   get("frame").classList.toggle("focus",mode===2);
+  get("main").height = paper ? 1475 : 1430;
   get("main").src = get("frame").href = dir + "/figure.png";
   get("pdf").href = dir + "/figure.pdf";
   get("source").href = dir + "/method.drawio";
-  get("values").href = dir + "/marks.csv";
+  get("values").href = paper ? "study.py" : dir + "/marks.csv";
+  get("values").textContent = paper ? "Assembly code" : "Plotted values";
+  get("plots").href = paper ? "study_plot.py" : "figures.py";
+  get("common-caption").hidden = paper;
+  get("study-caption").hidden = !paper;
+  get("main").alt = paper ? paperAlt : "The two descriptors produce separate shortlists. Recall increases with shortlist size. Paired dots compare recall for each digit group at k equals 40.";
   get("status").textContent = "Showing the " + titles[view] + " figure. The links below it follow the displayed version.";
 }
 for (const button of document.querySelectorAll("[data-mode]")) {
   button.addEventListener("click",()=>{mode=modes.indexOf(button.dataset.mode); previous=false; show()});
 }
+show();
 get("compare").addEventListener("click",()=>{previous=!previous; show()});
 </script>
 </body></html>

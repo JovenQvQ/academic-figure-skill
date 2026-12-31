@@ -110,7 +110,7 @@ pre{overflow:auto;background:white;border:1px solid var(--line);padding:13px}
 <img src="figures/hybridflow.png" alt="Tasks 2 and 3 enter the ready queue after task 1. The expanded executor compares predicted cloud utility with an adaptive threshold and updates resource use after the chosen model runs.">
 </div>
 <div class="reading">
-<div><h3>Which tasks are ready?</h3><p>After task 1 finishes, both 2 and 3 are ready. Panel b expands a single trip through “Route &amp; run”. Each execution updates the cost and elapsed time used in the next decision.</p></div>
+<div><h3>Which tasks are ready?</h3><p>After task 1 finishes, both 2 and 3 are ready. The heavier ring traces task 2 through the queue into panel b. This choice illustrates a single execution.</p></div>
 <div><h3>Two loops, two purposes</h3><p>The short loop returns newly ready tasks to the queue. The longer one carries updated resource use. The six-task graph illustrates the scheduling rule.</p>
 <p class="links"><a href="https://arxiv.org/pdf/2512.22137">Algorithm 1</a></p></div>
 </div>
@@ -127,7 +127,7 @@ pre{overflow:auto;background:white;border:1px solid var(--line);padding:13px}
 <img src="figures/bandmas.png" alt="Offline replays train a predictor for online packet ranking. Wire limit, deadline, context and net value checks lead to drop, defer or admit outcomes.">
 </div>
 <div class="reading">
-<div><h3>Where does training end?</h3><p>Read the top row for the live path. The two replay comparisons below estimate the contribution of packet <i>p</i>. The dashed arrow marks a one-time transfer to the frozen predictor.</p></div>
+<div><h3>Where does training end?</h3><p>Mint groups the online operations. The replay comparisons on blue estimate the contribution of packet <i>p</i> offline. Only the trained predictor crosses the boundary, marked by the dashed arrow.</p></div>
 <div><h3>Four checks, three outcomes</h3><p>Follow the vertical path for a packet that passes every check. Insufficient context defers a packet. The other failed checks drop it. The letters denote illustrative packets. The pricing equations are omitted.</p>
 <p class="links"><a href="https://arxiv.org/pdf/2608.00458">Section IV, equation 6 and Algorithm 1</a></p></div>
 </div>
@@ -144,7 +144,7 @@ pre{overflow:auto;background:white;border:1px solid var(--line);padding:13px}
 <img src="figures/idea-graph.png" alt="Three roles inspect a frozen graph. Two edits add directed links from 3 to 1 and 5 to 4. One role skips. The updated graph is re-encoded before the commit decision.">
 </div>
 <div class="reading">
-<div><h3>Which edits survive?</h3><p>Compare the five numbered nodes across the two snapshots. Two roles add links, shown with dashes in the updated graph. The novelty examiner skips, so its lane ends before the merge.</p></div>
+<div><h3>Which edits survive?</h3><p>Compare the five fixed nodes. The support link S goes from 3 to 1. The dependency D goes from 5 to 4. Both are dashed so they remain visible without color. The novelty examiner skips.</p></div>
 <div><h3>When can the system commit?</h3><p>Follow the lower row from right to left. From round three onward, the system can commit after it re-encodes the updated graph. Otherwise the next round starts from that state.</p>
 <p class="links"><a href="https://arxiv.org/pdf/2605.04922v2">Sections 3.2–3.3 and Appendix E.2</a></p></div>
 </div>
@@ -169,7 +169,7 @@ pre{overflow:auto;background:white;border:1px solid var(--line);padding:13px}
 </article>
 <footer>
 <p>These original schematics illustrate the methods with example inputs and graphs. The PDFs preserve the indicated page widths. The screen preview adapts to your window.</p>
-<div class="links"><a href="layouts.py">Diagram code</a><a href="test_layouts.py">Checks</a></div>
+<div class="links"><a href="../../skills/academic-figure/references/published.md">Published references</a><a href="layouts.py">Diagram code</a><a href="test_layouts.py">Checks</a></div>
 </footer>
 <details><summary>Rebuild the figures</summary>
 <p>Use a fresh output folder. From the project root, install the <a href="../../requirements.txt">Python packages</a>. PDF and PNG export also need Georgia, draw.io Desktop and Poppler’s pdftoppm on the command line. Use <code>--source-only</code> to skip export.</p>

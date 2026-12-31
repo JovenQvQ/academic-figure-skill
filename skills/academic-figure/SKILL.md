@@ -34,9 +34,13 @@ For **multi-module methods**, follow the [layout guide](references/layouts.md) b
 
 ## 3. Select the visual style
 
-For new drawings, restyling and visual review, use the [style protocol](references/style.md). Infer the reader's task from the source and choose the layout, type hierarchy, role colors and useful symbols automatically. Apply verified venue and user constraints first. For new frameworks, use subtle module fills at 25% opacity (75% transparency) or white modules on pale stage backgrounds. Keep strokes, text, arrows and icons fully opaque. Preserve specified colors and opacity in reference matches and local edits. Choose which to use by what the reader needs to track. Keep the same entity consistent across the paper. Attach arrows to modules so their icons remain replaceable. Deliver the editable `.drawio` source alongside the preview. If draft defaults suffice, proceed without a style questionnaire.
+For new drawings, restyling and visual review, use the [style protocol](references/style.md). Infer the reader's task from the source and choose the layout, type hierarchy, role colors and useful symbols automatically. Apply verified venue and user constraints first. For complex new figures or a publication-style review, use [published figures by reading task](references/published.md) to select a relevant precedent. Identify one transferable choice and check what it would imply in the new method. Preserve specified colors and geometry in a reference match or local edit.
+
+Choose what readers should track across panels. Repeat its ID, mark or position. Leave routine operations neutral. Use subtle colored module fills at 25% opacity (75% transparency) or white modules on pale stage backgrounds. Keep strokes, text, arrows and icons fully opaque. Attach arrows to modules so their icons remain replaceable. Deliver editable `.drawio` source alongside the preview. If draft defaults suffice, proceed without a style questionnaire.
 
 Run [figure_style.py](scripts/figure_style.py) for a repeatable plan. Feed its actual sizes, role mappings and settings to the renderer. Review notes and warnings. Save a shared theme next to the generator when it will be reused. For example, from this skill folder run `python3 scripts/figure_style.py routing --width-mm 85 --keys cloud edge --strict`. For a minor edit, preserve the baseline and skip global restyling.
+
+For new quantitative comparisons, use `--view sweep` for ordered test settings or `--view parity` for two measurements on the same matched units. Use [the data checks](references/matplotlib.md#sweeps-and-paired-comparisons) before drawing. Separate a worked example, an aggregate result and a subgroup comparison in mixed figures. Make the different units of observation explicit in the caption.
 
 ## 4. Control what changes
 

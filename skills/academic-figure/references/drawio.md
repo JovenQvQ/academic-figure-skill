@@ -8,6 +8,8 @@ Choose structure to explain the contribution. A chain shows successive transform
 
 For methods with multiple phases, parallel decisions or repeated state, use the [layout guide](layouts.md) and [native draw.io pages](../assets/layouts.drawio). Allocate space with the actual labels first. Trace a complete example including every decision that changes its destination.
 
+For a paper-style diagram, select one [published precedent](published.md#explaining-a-method) for the relationship. Where a representation changes, try a small worked object in the space a generic module would occupy. Keep its identifier stable. Use the caption to distinguish an illustrative route from a recorded example. A measured grid needs its data source, normalization and units. When a path crosses a phase boundary, label what travels on it and verify that moving the phase in a copy keeps its local shapes and internal routes together.
+
 For example, in two-stage search, coarse features select candidate IDs. Reranking also needs the original features. Show that dependency explicitly or label it inside the reranking step. Test that the drawing cannot be read as reconstructing original features from compressed ones.
 
 ## Author the source

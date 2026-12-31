@@ -20,6 +20,19 @@ from figure_style import resolve, contrast
 
 
 class Style(unittest.TestCase):
+    def test_comparison_views(self):
+        sweep = resolve("comparison", keys=["sum", "sample"], view="sweep")
+        paired = resolve("comparison", keys=["sample", "sum"], view="parity", style=sweep)
+        self.assertEqual(sweep["theme"], paired["theme"])
+        self.assertEqual(paired["active_roles"], ["sample", "sum"])
+        self.assertEqual(paired["axes"], {"aspect": "equal", "adjustable": "box"})
+        self.assertNotIn("axes", sweep)
+        for kind, view, keys in [("routing", "sweep", []), ("comparison", "parity", ["one"]),
+                                 ("comparison", "parity", ["one","two","three"])]:
+            with self.assertRaises(ValueError):
+                resolve(kind, keys=keys, view=view)
+        self.assertNotIn("view", resolve("comparison", mode="refine", view="sweep"))
+
     def test_fill_opacity(self):
         theme = resolve("routing", keys=["planner","edge"], preset="none")
         self.assertEqual(theme["drawio"]["fillOpacity"], 25)

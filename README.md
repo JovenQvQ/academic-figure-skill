@@ -8,6 +8,16 @@ A Codex skill for drawing and revising figures for research papers. It uses **dr
 
 In this example from [Evolving Idea Graphs](https://arxiv.org/pdf/2605.04922v2), the five nodes stay in place across the two snapshots. The dashed links show exactly what changed. The bottom path shows when another round begins.
 
+## Learn from published figures
+
+The [nine-paper guide](skills/academic-figure/references/published.md) pairs specific figures from NeurIPS, ICML, CVPR and Nature with design decisions. Use it to decide when to follow one example through a pipeline, distinguish training from inference, preserve positions across graph edits or compare matched measurements.
+
+![A worked digit query followed by a shortlist sweep and ten paired digit-group recall estimates.](examples/retrieval/study/figure.png)
+
+The [retrieval study](examples/retrieval/README.md) combines an editable draw.io panel and two Matplotlib plots. Both methods use the same 1,797 test queries. At 40 candidates, block sums gave higher mean recall in each digit group, while 163 individual queries recovered fewer neighbors.
+
+[Paper PDF](examples/retrieval/study/figure.pdf) · [Editable panel a](examples/retrieval/study/method.drawio) · [Plot code](examples/retrieval/study_plot.py) · [Source counts](examples/retrieval/data/summary.csv)
+
 ## Choose a layout
 
 The [layout gallery](examples/layouts/README.md) shows four ways to organize a method. These are original schematics based on the linked papers. Task numbers, packet sets, graph states and subject assignments are illustrative. The colored module fills use **75% transparency** with fully opaque lines, icons and text.
@@ -55,6 +65,7 @@ Open the HTML files locally after downloading the project. They work without a b
 
 | File | What to try |
 | --- | --- |
+| [Published figures](skills/academic-figure/references/published.md) | Read nine papers by figure number and identify the design choice that transfers to your own evidence. |
 | [Layout gallery](examples/layouts/index.html) | Switch among four structures, trace an example in grayscale and download individual draw.io pages. |
 | [Style guide](examples/styles/index.html) | Switch among six palettes and two widths, preview grayscale, copy hex values and download a single draw.io page. |
 | [Workflow](docs/workflow.html) | Compare a new design, a reference match and a small revision. Download the editable diagram and plot code for each. |
@@ -79,13 +90,15 @@ python3 skills/academic-figure/scripts/figure_style.py routing --structure overv
   --palette garden --fill-opacity 25 --strict
 python3 skills/academic-figure/scripts/check_drawio.py \
   skills/academic-figure/assets/layouts.drawio --strict
+python3 skills/academic-figure/scripts/figure_style.py comparison \
+  --view parity --keys sample sum --width-mm 76 --strict
 ```
 
-The first command prints a style plan with the suggested layout, draw.io file and page ID. A fill opacity of 25 means the surface is 75% transparent. The second checks native XML and attached endpoints. Inspect the rendered page to confirm visual quality.
+The first command prints a style plan with the suggested layout, draw.io file and page ID. A fill opacity of 25 means the surface is 75% transparent. The second checks native XML and attached endpoints. The third plans a comparison where the first key supplies x and the second supplies y. Use `--view sweep` for a series of test settings. Inspect the rendered page to confirm visual quality.
 
 ## Reproduce and verify
 
-The full examples were tested with Python 3.12 and [these packages](requirements.txt). PDF previews use Poppler's `pdftoppm`. Rebuilding the framework examples also requires the `drawio` desktop command and Georgia for matching typography. Run in an isolated Python environment.
+The full examples were tested with Python 3.12 and [these packages](requirements.txt). PDF previews use Poppler's `pdftoppm`. Rebuilding the method panels also requires the `drawio` desktop command. The four templates use Georgia and the retrieval study uses Arial. Run in an isolated Python environment.
 
 ```sh
 python3 -m pip install -r requirements.txt
@@ -93,6 +106,7 @@ python3 examples/layouts/test_layouts.py
 python3 examples/styles/test_style.py
 python3 examples/retrieval/test_checks.py
 python3 examples/retrieval/verify.py
+python3 examples/retrieval/study.py build/study
 python3 examples/layouts/build.py build/layouts
 python3 examples/styles/build.py build/styles
 ```

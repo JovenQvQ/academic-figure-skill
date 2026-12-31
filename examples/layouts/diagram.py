@@ -21,7 +21,7 @@ def units(value):
 
 
 class Figure:
-    def __init__(self, key, title, kind, structure, height, width=178):
+    def __init__(self, key, title, kind, structure, height, width=178, *, style=None):
         self.key, self.mm = key, width
         self.width, self.height = width * MM, height
         self.plan = resolve(
@@ -31,13 +31,13 @@ class Figure:
             keys=COLORS,
             palette="garden",
             preset="none",
-            style={"family": "Georgia"},
+            style=style or {"family": "Georgia"},
             canvas=self.width * U,
         )
         if self.plan["warnings"]:
             raise ValueError(self.plan["warnings"])
-        template = self.plan["template"]
-        if key != template["page_id"] or width != template["width_mm"]:
+        template = self.plan.get("template")
+        if template and (key != template["page_id"] or width != template["width_mm"]):
             raise ValueError(f"Unexpected layout for {structure}")
         theme = self.plan["theme"]
         self.ink, self.mid, self.paper = theme["ink"], theme["secondary"], theme["paper"]
@@ -81,6 +81,31 @@ class Figure:
 
     def group(self, key, box, parent="page"):
         self.cell(key, box, "group;", parent=parent)
+
+    def phase(self, key, box, hue, members):
+        """Enclose a phase, preserving absolute placement and cross-phase connections."""
+        x, y, w, h = box
+        self.shape(key, box, hue, stroke="none")
+        # Place the backdrop below the other objects in the draw.io stacking order.
+        node = self.root[-1]
+        self.root.remove(node)
+        self.root.insert(3, node)
+        for child in self.root:
+            name = child.get("id")
+            if name not in members:
+                continue
+            left, top, width, height = self.boxes[name]
+            if not (x <= left <= x + w - width and y <= top <= y + h - height):
+                raise ValueError(f"{name} would overhang {key}")
+            child.set("parent", key)
+            child.find("mxGeometry").attrib.update(x=units(left - x), y=units(top - y))
+        # Internal bends must also move with the group. External arrows stay on the page.
+        for edge in self.root.findall("mxCell[@edge='1']"):
+            if edge.get("source") in members and edge.get("target") in members:
+                edge.set("parent", key)
+                for bend in edge.iter("mxPoint"):
+                    for axis, origin in (("x", x), ("y", y)):
+                        bend.set(axis, units(float(bend.get(axis)) / U - origin))
 
     def typography(self, size, bold=False, align="center", ink=None, italic=False):
         return (
@@ -142,7 +167,7 @@ class Figure:
     ):
         color = self.roles[hue] if hue else None
         fill = color["fill"] if color and not white else self.paper
-        border = stroke or (color["color"] if color else "#899EAD")
+        border = stroke or (color["color"] if color else "#748CA0")
         line = units(weight if weight is not None else self.strokes["border"])
         code = {
             "box": "rounded=1;arcSize=13;",
@@ -191,7 +216,7 @@ class Figure:
         else:
             self.text(key + "-title", (x, y, w, h), title, "label", True, key)
 
-    def badge(self, key, x, y, label, hue, parent="page", d=14, white=False):
+    def badge(self, key, x, y, label, hue, parent="page", d=14, white=False, weight=None):
         self.shape(
             key,
             (x - d / 2, y - d / 2, d, d),
@@ -202,6 +227,7 @@ class Figure:
             size="small",
             bold=True,
             white=white,
+            weight=weight,
         )
 
     def arrow(
@@ -261,10 +287,19 @@ class Figure:
         geometry = ET.SubElement(label, "mxGeometry", relative="1", attrib={"as": "geometry"})
         ET.SubElement(geometry, "mxPoint", x=units(dx), y=units(dy), attrib={"as": "offset"})
 
-    def network(self, parent, nodes, edges, *, diameter=14, undirected=False):
+    def network(self, parent, nodes, edges, *, diameter=14, undirected=False, focus=None):
         """A local graph with a common node vocabulary, attached perimeter links and stable IDs."""
         for label, (x, y, hue) in nodes.items():
-            self.badge(parent + "-" + label, x, y, label, hue, parent, diameter)
+            self.badge(
+                parent + "-" + label,
+                x,
+                y,
+                label,
+                hue,
+                parent,
+                diameter,
+                weight=1.35 if label == focus else None,
+            )
         for a, b in edges:
             self.arrow(
                 parent + "-" + a,

@@ -19,15 +19,17 @@ def blend(color, weight):
                          for i in (1, 3, 5))
 
 
-def worked_query():
+def worked_query(query_id=5, k=40):
     gallery, queries, _ = inputs()
-    query = queries[5:6]
+    if not (0 <= query_id < len(queries) and 5 <= k <= len(gallery)):
+        raise ValueError("Expected a valid query ID and at least five candidates")
+    query = queries[query_id:query_id+1]
     full = distance(query, gallery)[0]
     truth = np.argsort(full, kind="stable")[:5]
     selected = {}
     for m in METHODS:
         scores = distance(coarse(query, m), coarse(gallery, m))[0]
-        ids = np.argsort(scores, kind="stable")[:40]
+        ids = np.argsort(scores, kind="stable")[:k]
         selected[m] = ids[np.lexsort((ids, full[ids]))][:5]
     return query, gallery, truth, selected
 

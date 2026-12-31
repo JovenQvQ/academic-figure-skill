@@ -128,6 +128,29 @@ class LayoutTests(unittest.TestCase):
             self.aligned(p, pair, "left", "right")
             self.gaps(p, pair, 18, vertical=True)
 
+    def test_respective_visual_roles(self):
+        tasks = self.cells["hybridflow"]
+        for key in ("tasks-2", "ready-2", "executing-2"):
+            self.assertEqual(tasks[key].get("value"), "2")
+            self.assertIn("strokeWidth=5.4;", tasks[key].get("style"))
+        packets = self.cells["bandmas"]
+        self.assertEqual(packets["scorer"].get("parent"), "ranking")
+        self.assertEqual(packets["effect"].get("parent"), "replay")
+        self.assertEqual(packets["effect-to-scorer"].get("parent"), "page")
+        for a, b in [("source", "types"), ("suff", "effect"), ("nec", "effect")]:
+            self.assertEqual(edges(packets)[a, b].get("parent"), packets[a].get("parent"))
+        graph = self.cells["idea-graph"]
+        for code, start, end in [("S", "3", "1"), ("D", "5", "4")]:
+            self.assertEqual(graph["change-" + code].get("value"), code)
+            self.assertIn("dashed=1", edges(graph)["updated-" + start, "updated-" + end].get("style"))
+        team = self.cells["s-dag"]
+        for letter in "ABCD":
+            for prefix in ("row-", "col-", "subjects-dag-"):
+                self.assertEqual(
+                    team[prefix + letter].get("value"), team["expert-" + letter + "-id"].get("value")
+                )
+        self.assertIn("E omitted", team["chosen"].get("value"))
+
     def test_admission_grid(self):
         p = "bandmas"
         self.aligned(p, ["source", "types", "scorer", "cap"], "cy")

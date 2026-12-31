@@ -34,6 +34,17 @@ PLOTS = {
     "magnitude": ("shared scale", "scale below panel"),
     "deviation": ("shared centered scale", "centered scale below panel"),
 }
+# These are reading tasks derived from the examples in references/published.md.
+TRACE = {
+    "overview-detail": "Repeat a selected object ID in the overview and detail. State when the selection is illustrative.",
+    "offline-online": "Group operations by phase. Label exactly what crosses the training boundary and when.",
+    "state-update": "Keep shared nodes in place. Label added links in the new view and removed links in the old view.",
+    "graph-mapping": "Reuse the same IDs across representations and make any omissions explicit.",
+}
+VIEWS = {
+    "sweep": "ordered observations with direct labels and a measured comparison point",
+    "parity": "one point per matched unit with an equal-value diagonal",
+}
 SIZES = {"panel": 10, "stage": 9.5, "label": 8.5, "small": 7.5}
 MARKS = (("o", "-"), ("s", "--"), ("^", "-."), ("D", ":"))
 PALETTE = (("#006B9E", "#E5F2FA"), ("#AC4900", "#FFF0DD"),
@@ -117,7 +128,7 @@ def preset_data(preset):
 
 def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
             center=None, preset="auto", canvas=None, palette="auto", fill_opacity=None,
-            structure=None):
+            structure=None, view=None):
     """Return a JSON-compatible plan. A saved plan's theme is reusable by role ID."""
     if kind not in {**DIAGRAMS, **PLOTS} or mode not in ("new", "match", "refine"):
         raise ValueError("Unknown task or mode")
@@ -134,6 +145,8 @@ def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
     diagram = kind in DIAGRAMS
     if structure is not None and (not diagram or mode != "new" or structure not in STRUCTURES):
         raise ValueError("Choose a known --structure only for a new method diagram")
+    if view is not None and (kind != "comparison" or mode != "new" or view not in VIEWS):
+        raise ValueError("Choose a known --view only for a new comparison plot")
     heatmap = kind in ("magnitude", "deviation")
     if kind == "deviation":
         if type(center) not in (int, float) or not math.isfinite(center):
@@ -168,6 +181,10 @@ def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
     roles = style.get("roles", {})
     if not isinstance(roles, dict):
         raise ValueError("Expected roles keyed by stable names")
+    if view == "parity":
+        keys = keys or list(roles) or ["x", "y"]
+        if len(keys) != 2:
+            raise ValueError("Parity requires two series in x, y order")
     if not keys and not heatmap:
         keys = list(roles) or (["focus"] if diagram else ["series"])
     if len(set(keys)) != len(keys) or any(not str(k).strip() for k in keys):
@@ -202,6 +219,7 @@ def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
     if structure:
         page_id, template_mm, wide_layout, compact_layout = STRUCTURES[structure]
         layout = compact_layout if compact else wide_layout
+        notes.append(TRACE[structure])
         if width != template_mm:
             notes.append(f"Reflow the {template_mm} mm template at {width:g} mm. Check placed type sizes.")
     if mono:
@@ -312,6 +330,18 @@ def resolve(kind, width_mm=None, *, keys=(), mode="new", style=None, mono=False,
     else:
         if canvas is not None:
             raise ValueError("--canvas is for a diagram")
+        if view:
+            plan["view"] = view
+            if not many:
+                plan["layout"] = VIEWS[view]
+            if view == "parity":
+                plan["axes"] = {"aspect": "equal", "adjustable": "box"}
+                notes.extend([
+                    f"Match {keys[0]} (x) and {keys[1]} (y) by ID. Check units and denominators.",
+                    "Use identical limits and transforms, draw y = x, and offset labels only.",
+                ])
+            else:
+                notes.append("Plot tested settings at their true positions. Label any log base and distinguish observed from interpolated values.")
         plan["rc"] = {"font.family": theme["family"], "font.size": sizes["label"],
                       "axes.labelsize": sizes["label"], "axes.titlesize": sizes["stage"],
                       "xtick.labelsize": sizes["small"], "ytick.labelsize": sizes["small"],
@@ -336,6 +366,7 @@ def main():
     parser.add_argument("--mode", choices=["new", "match", "refine"], default="new")
     parser.add_argument("--width-mm", type=float, help="Placed width, defaults to 178 for diagrams and 85 for plots")
     parser.add_argument("--structure", choices=STRUCTURES, help="Dependency pattern for a new diagram")
+    parser.add_argument("--view", choices=VIEWS, help="Reading task for a new comparison plot")
     parser.add_argument("--canvas", type=float, help="Cropped diagram width in editor units")
     parser.add_argument("--fill-opacity", type=int, help="Module fill percentage (25 means 75%% transparent)")
     parser.add_argument("--keys", nargs="+", default=[], help="Stable IDs for categorical roles")
